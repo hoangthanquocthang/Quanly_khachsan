@@ -590,15 +590,19 @@ if (isset($_POST['reject_deposit']) && in_array($role, ['le_tan','manager'])) {
 // Lấy danh sách session đang chờ hoặc active (badge + panel list)
 if (isset($_POST['chat_get_sessions']) && in_array($role, ['le_tan','manager'])) {
     $q = mysqli_query($con,
-        "SELECT cs.id, cs.user_id, cs.status, cs.created_at, cs.updated_at,
+        "SELECT cs.id, cs.user_id, cs.status, cs.staff_id, cs.created_at, cs.updated_at,
                 uc.name AS guest_name, uc.phonenum,
-                (SELECT COUNT(*) FROM chat_messages cm WHERE cm.session_id = cs.id) AS msg_count
+                (SELECT COUNT(*) FROM chat_messages cm WHERE cm.session_id = cs.id) AS msg_count,
+                EXISTS(SELECT 1 FROM chat_messages cm2 WHERE cm2.session_id = cs.id AND cm2.sender_name = 'Hệ thống (Ưu tiên)') AS need_human
          FROM chat_sessions cs
          JOIN user_cred uc ON uc.id = cs.user_id
          WHERE cs.status IN ('waiting','active')
-         ORDER BY cs.status ASC, cs.updated_at DESC");
+         ORDER BY need_human DESC, cs.status ASC, cs.updated_at DESC");
     $rows = [];
-    while ($r = mysqli_fetch_assoc($q)) $rows[] = $r;
+    while ($r = mysqli_fetch_assoc($q)) {
+        $r['need_human'] = (int)$r['need_human'];
+        $rows[] = $r;
+    }
     echo json_encode(['data' => $rows, 'count' => count($rows)]);
     exit;
 }
@@ -609,7 +613,9 @@ if (isset($_POST['chat_get_messages']) && in_array($role, ['le_tan','manager']))
     $last = (int)($_POST['last_msg_id'] ?? 0);
 
     $sq = mysqli_fetch_assoc(mysqli_query($con,
-        "SELECT cs.*, uc.name AS guest_name FROM chat_sessions cs
+        "SELECT cs.*, uc.name AS guest_name,
+                EXISTS(SELECT 1 FROM chat_messages cm2 WHERE cm2.session_id = cs.id AND cm2.sender_name = 'Hệ thống (Ưu tiên)') AS need_human
+         FROM chat_sessions cs
          JOIN user_cred uc ON uc.id = cs.user_id
          WHERE cs.id = $sid LIMIT 1"));
     if (!$sq) { echo json_encode(['error' => 'not_found']); exit; }
@@ -625,6 +631,7 @@ if (isset($_POST['chat_get_messages']) && in_array($role, ['le_tan','manager']))
     echo json_encode([
         'ok'          => true,
         'status'      => $sq['status'],
+        'need_human'  => (int)$sq['need_human'],
         'guest_name'  => $sq['guest_name'],
         'bot_history' => $bot_history,
         'messages'    => $msgs,
@@ -632,7 +639,7 @@ if (isset($_POST['chat_get_messages']) && in_array($role, ['le_tan','manager']))
     exit;
 }
 
-// Nhân viên nhận (take) session: waiting → active
+// Nhân viên nhận (take) session: waiting → active (tắt hoàn toàn Lễ tân tự động)
 if (isset($_POST['chat_take']) && in_array($role, ['le_tan','manager'])) {
     $sid        = (int)$_POST['session_id'];
     $staff_id   = (int)$_SESSION['staff_id'];
@@ -640,26 +647,65 @@ if (isset($_POST['chat_take']) && in_array($role, ['le_tan','manager'])) {
     mysqli_query($con,
         "UPDATE chat_sessions SET status='active', staff_id=$staff_id, updated_at=NOW()
          WHERE id=$sid AND status='waiting'");
-    mysqli_query($con,
-        "INSERT INTO chat_messages (session_id, sender, sender_name, message, created_at)
-         VALUES ($sid, 'staff', 'Hệ thống', 'Nhân viên **$staff_name** đã tham gia hỗ trợ bạn.', NOW())");
+    if (mysqli_affected_rows($con) > 0) {
+        mysqli_query($con,
+            "INSERT INTO chat_messages (session_id, sender, sender_name, message, created_at)
+             VALUES ($sid, 'staff', 'Hệ thống', 'Nhân viên lễ tân **$staff_name** đã tiếp quản cuộc trò chuyện trực tiếp cùng bạn.', NOW())");
+    }
     echo json_encode(['ok' => true]);
     exit;
 }
 
-// Nhân viên gửi tin nhắn
+// Nhân viên gửi tin nhắn (đảm bảo chuyển sang active nếu đang waiting)
 if (isset($_POST['chat_send']) && in_array($role, ['le_tan','manager'])) {
     $sid        = (int)$_POST['session_id'];
     $message    = trim($_POST['message'] ?? '');
     if (!$message) { echo json_encode(['ok' => false]); exit; }
 
+    $staff_id   = (int)$_SESSION['staff_id'];
     $staff_name = mysqli_real_escape_string($con, $_SESSION['staff_name']);
     $msg_esc    = mysqli_real_escape_string($con, $message);
     mysqli_query($con,
         "INSERT INTO chat_messages (session_id, sender, sender_name, message, created_at)
          VALUES ($sid, 'staff', '$staff_name', '$msg_esc', NOW())");
-    mysqli_query($con, "UPDATE chat_sessions SET updated_at=NOW() WHERE id=$sid");
+    mysqli_query($con, "UPDATE chat_sessions SET status='active', staff_id=$staff_id, updated_at=NOW() WHERE id=$sid AND status!='closed'");
     echo json_encode(['ok' => true]);
+    exit;
+}
+
+// Gợi ý câu trả lời AI cho nhân viên lễ tân thật
+if (isset($_POST['chat_suggest_reply']) && in_array($role, ['le_tan','manager'])) {
+    require_once(__DIR__ . '/../../ajax/ai_helper.php');
+    $sid = (int)$_POST['session_id'];
+    $sq  = mysqli_fetch_assoc(mysqli_query($con,
+        "SELECT cs.*, uc.name AS guest_name FROM chat_sessions cs
+         JOIN user_cred uc ON uc.id = cs.user_id
+         WHERE cs.id = $sid LIMIT 1"));
+    if (!$sq) { echo json_encode(['ok' => false, 'msg' => 'Không tìm thấy phiên']); exit; }
+
+    $ctx = dc_build_hotel_context($con, (int)$sq['user_id']);
+    $mq  = mysqli_query($con, "SELECT sender, sender_name, message FROM chat_messages WHERE session_id = $sid ORDER BY id DESC LIMIT 8");
+    $lines = [];
+    if ($mq) {
+        while ($m = mysqli_fetch_assoc($mq)) {
+            $lines[] = ($m['sender'] === 'guest' ? 'Khách (' . $m['sender_name'] . ')' : $m['sender_name']) . ': ' . $m['message'];
+        }
+    }
+    $lines = array_reverse($lines);
+    $sys = "Bạn là trợ lý soạn tin nhắn cho nhân viên Lễ tân thật của {$ctx['hotel_name']}.\n"
+        . $ctx['knowledge'] . "\n\n"
+        . "Hãy viết ĐÚNG 1 câu trả lời tiếng Việt ngắn gọn, lịch sự, chuyên nghiệp để nhân viên Lễ tân gửi trực tiếp cho khách hàng (chỉ xuất nội dung tin nhắn, không thêm ngoặc kép hay giải thích).";
+    $prompt = "Hội thoại gần đây:\n" . implode("\n", $lines) . "\n\nSoạn câu trả lời tiếp theo cho Lễ tân:";
+    $ai = dc_groq_chat([
+        ['role' => 'system', 'content' => $sys],
+        ['role' => 'user',   'content' => $prompt],
+    ], 240, 0.35);
+    if ($ai['ok']) {
+        $suggestion = trim(str_ireplace(['[NEED_HUMAN]', '[ESCALATE]'], '', $ai['reply']));
+        echo json_encode(['ok' => true, 'suggestion' => $suggestion], JSON_UNESCAPED_UNICODE);
+    } else {
+        echo json_encode(['ok' => false, 'msg' => 'AI đang bận, bạn vui lòng tự soạn câu trả lời nhé.']);
+    }
     exit;
 }
 

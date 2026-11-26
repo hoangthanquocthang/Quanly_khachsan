@@ -577,9 +577,15 @@
         </div>
 
         <!-- Banner trạng thái human mode (ẩn mặc định) -->
-        <div class="dc-human-bar dc-waiting" id="dc-human-bar" style="display:none">
-            <span class="dc-live-dot"></span>
-            <span id="dc-human-bar-text">Đang chờ nhân viên tham gia...</span>
+        <div class="dc-human-bar dc-waiting" id="dc-human-bar" style="display:none;justify-content:space-between;gap:8px;">
+            <div style="display:flex;align-items:center;gap:7px;min-width:0;">
+                <span class="dc-live-dot"></span>
+                <span id="dc-human-bar-text" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Lễ tân tự động đang hỗ trợ...</span>
+            </div>
+            <button type="button" id="dc-btn-urgent" onclick="dcEscalateHuman()"
+                style="display:none;background:#dc2626;color:#fff;border:none;border-radius:12px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;">
+                Gọi NV thật
+            </button>
         </div>
 
         <div class="dc-body" id="dc-body"></div>
@@ -627,7 +633,9 @@
 
   var hist = [], open = false;
   // ── Human-mode state ──
-  var humanMode    = false;   // true khi đang ở chế độ nhân viên
+  var humanMode    = false;   // true khi đang ở phiên Lễ tân (Tầng 2 hoặc Tầng 3)
+  var humanStatus  = 'waiting';
+  var needHuman    = false;   // true khi đã chuyển ưu tiên chờ nhân viên thật (Tầng 3)
   var sessionId    = null;    // chat_sessions.id
   var lastMsgId    = 0;
   var pollTimer    = null;
@@ -657,15 +665,35 @@
     inp.value = ''; dcResize(inp); _lock(1);
     _u(text);
 
-    // ── Human mode: gửi đến nhân viên ──
+    // ── Human / Auto-Receptionist mode: gửi đến phiên Lễ tân ──
     if (humanMode && sessionId) {
+      var tWait = (!needHuman && humanStatus === 'waiting') ? _typing() : null;
       try {
-        await fetch(HANDOFF, {
+        var hRes = await fetch(HANDOFF, {
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({action:'send', session_id: sessionId, message: text})
         });
-      } catch(e) { _b('Không thể gửi tin nhắn. Thử lại.'); }
+        var hd = await hRes.json();
+        if (tWait) tWait.remove();
+        if (!hd.ok) {
+          if (hd.msg === 'session_closed') {
+            _exitHumanMode();
+            _b('Phiên trò chuyện đã đóng. Trợ lý AI tiếp tục hỗ trợ bạn!');
+          } else {
+            _b('Không thể gửi tin nhắn. Thử lại.');
+          }
+        } else {
+          if (hd.guest_id && hd.guest_id > lastMsgId) lastMsgId = hd.guest_id;
+          if (hd.reply_msg) {
+            if (hd.reply_msg.id > lastMsgId) lastMsgId = hd.reply_msg.id;
+            _staff(hd.reply_msg.sender_name, hd.reply_msg.message);
+          }
+          if (hd.need_human) {
+            _setHumanMode('waiting', true);
+          }
+        }
+      } catch(e) { if (tWait) tWait.remove(); _b('Không thể gửi tin nhắn. Thử lại.'); }
       _lock(0); return;
     }
 
@@ -681,6 +709,13 @@
       t.remove(); _b(reply);
       hist.push({role:'assistant', content:reply});
       sessionStorage.setItem('dc_hist', JSON.stringify(hist.slice(-20)));
+
+      // Tầng 1 thấy vượt khả năng -> tự động chuyển sang Tầng 2 (Lễ tân tự động / NV thật)
+      if (d.auto_escalate) {
+        _lock(0);
+        await dcRequestHuman(true, text);
+        return;
+      }
 
       if (d.confirm_booking){
         var bd = d.confirm_booking;
@@ -743,67 +778,111 @@
     _lock(0);
   };
 
-  // ── Khách bấm "Gặp nhân viên" ───────────────────────────────────────
-  window.dcRequestHuman = async function(){
+  // ── Khách bấm "Gặp nhân viên" hoặc Tầng 1 tự chuyển tiếp ────────────
+  window.dcRequestHuman = async function(isAuto, initialMsg){
     var btn = document.getElementById('dc-btn-human');
-    btn.disabled = true;
-    _b('Đang gửi yêu cầu đến nhân viên lễ tân...');
+    if (btn) btn.disabled = true;
+    if (!isAuto) _b('Đang kết nối tới bộ phận Lễ tân DawnChill...');
+    var tH = _typing();
     try {
       var res = await fetch(HANDOFF, {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({action:'request_human', bot_history: hist.slice(-20)})
+        body: JSON.stringify({
+          action: 'request_human',
+          bot_history: hist.slice(-20),
+          initial_message: initialMsg || ''
+        })
       });
       var d = await res.json();
+      tH.remove();
       if (d.ok) {
         sessionId = d.session_id;
-        _setHumanMode('waiting');
+        _setHumanMode(d.status || 'waiting', !!d.need_human);
+        if (d.messages && d.messages.length) {
+          d.messages.forEach(function(m){
+            if (m.id > lastMsgId) lastMsgId = m.id;
+            if (m.sender === 'staff') _staff(m.sender_name, m.message);
+          });
+        }
       } else {
         _b((d.msg || 'Vui lòng đăng nhập để sử dụng tính năng này.'));
-        btn.disabled = false;
+        if (btn) btn.disabled = false;
       }
     } catch(e) {
+      tH.remove();
       _b('Không thể kết nối. Thử lại sau.');
-      btn.disabled = false;
+      if (btn) btn.disabled = false;
     }
   };
 
-  // ── Cài trạng thái human mode ────────────────────────────────────────
-  function _setHumanMode(status) {
-    humanMode = true;
+  // ── Khách bấm "Gọi NV thật" để đẩy thẳng lên Tầng 3 ─────────────────
+  window.dcEscalateHuman = async function(){
+    if (!sessionId) return;
+    var uBtn = document.getElementById('dc-btn-urgent');
+    if (uBtn) uBtn.disabled = true;
+    try {
+      var res = await fetch(HANDOFF, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({action:'escalate_human', session_id: sessionId})
+      });
+      var d = await res.json();
+      if (d.ok) {
+        _setHumanMode(d.status || 'waiting', true);
+        if (d.msg && d.msg.id > lastMsgId) {
+          lastMsgId = d.msg.id;
+          _staff(d.msg.sender_name, d.msg.message);
+        }
+      }
+    } catch(e) {}
+    if (uBtn) uBtn.disabled = false;
+  };
+
+  // ── Cài trạng thái human mode (Tầng 2: Lễ tân tự động / Tầng 3: NV thật) ─
+  function _setHumanMode(status, isNeedHuman) {
+    humanMode   = true;
+    humanStatus = status || 'waiting';
+    needHuman   = !!isNeedHuman;
     var bar     = document.getElementById('dc-human-bar');
     var barText = document.getElementById('dc-human-bar-text');
+    var uBtn    = document.getElementById('dc-btn-urgent');
     var qrPanel = document.getElementById('dc-qr-panel');
     var inp     = document.getElementById('dc-input');
 
     bar.style.display = 'flex';
-    if (status === 'waiting') {
-      bar.className = 'dc-human-bar dc-waiting';
-      barText.textContent = 'Đang chờ nhân viên tham gia...';
-      inp.placeholder = 'Chờ nhân viên kết nối...';
-      inp.disabled = true;
-      document.getElementById('dc-send').disabled = true;
-    } else if (status === 'active') {
-      bar.className = 'dc-human-bar';
-      barText.textContent = 'Đang chat với nhân viên';
-      inp.placeholder = 'Nhắn tin với nhân viên...';
-      inp.disabled = false;
-      document.getElementById('dc-send').disabled = false;
-    }
-    // Ẩn quick-reply khi ở human mode
-    if (qrPanel) qrPanel.style.display = 'none';
+    inp.disabled = false;
+    document.getElementById('dc-send').disabled = false;
 
-    // Bắt đầu polling
+    if (humanStatus === 'active') {
+      bar.className = 'dc-human-bar';
+      barText.textContent = 'Đang chat với nhân viên lễ tân thật';
+      inp.placeholder = 'Nhắn tin với nhân viên...';
+      if (uBtn) uBtn.style.display = 'none';
+    } else if (needHuman) {
+      bar.className = 'dc-human-bar dc-waiting';
+      barText.textContent = 'Đã chuyển ưu tiên — Chờ NV thật vào...';
+      inp.placeholder = 'Bạn có thể nhắn thêm thông tin cho lễ tân...';
+      if (uBtn) uBtn.style.display = 'none';
+    } else {
+      bar.className = 'dc-human-bar dc-waiting';
+      barText.textContent = 'Lễ tân tự động hỗ trợ (chờ NV thật)';
+      inp.placeholder = 'Nhắn vấn đề cần lễ tân hỗ trợ...';
+      if (uBtn) uBtn.style.display = 'inline-block';
+    }
+    if (qrPanel) qrPanel.style.display = 'none';
     if (!pollTimer) _startPoll();
   }
 
   function _exitHumanMode() {
-    humanMode = false; sessionId = null; lastMsgId = 0;
+    humanMode = false; humanStatus = 'waiting'; needHuman = false; sessionId = null; lastMsgId = 0;
     if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
     var bar     = document.getElementById('dc-human-bar');
+    var uBtn    = document.getElementById('dc-btn-urgent');
     var qrPanel = document.getElementById('dc-qr-panel');
     var inp     = document.getElementById('dc-input');
     bar.style.display = 'none';
+    if (uBtn) uBtn.style.display = 'none';
     if (qrPanel) qrPanel.style.display = '';
     inp.placeholder = 'Nhập câu hỏi của bạn…';
     inp.disabled = false;
@@ -824,17 +903,21 @@
         var d = await res.json();
         if (!d.ok) return;
 
-        // Cập nhật trạng thái
-        if (d.status === 'active' && document.getElementById('dc-human-bar').classList.contains('dc-waiting')) {
-          _setHumanMode('active');
+        // Cập nhật trạng thái giữa Tầng 2 (tự động) -> ưu tiên NV thật -> Tầng 3 (active)
+        if (d.status === 'active' && humanStatus !== 'active') {
+          _setHumanMode('active', false);
+        } else if (d.status === 'waiting' && !!d.need_human !== needHuman) {
+          _setHumanMode('waiting', !!d.need_human);
         }
 
-        // Hiện tin nhắn mới từ nhân viên
+        // Hiện tin nhắn mới từ nhân viên / lễ tân tự động / hệ thống
         if (d.messages && d.messages.length) {
           d.messages.forEach(function(m){
-            if (m.id > lastMsgId) lastMsgId = m.id;
-            if (m.sender === 'staff') {
-              _staff(m.sender_name, m.message);
+            if (m.id > lastMsgId) {
+              lastMsgId = m.id;
+              if (m.sender === 'staff') {
+                _staff(m.sender_name, m.message);
+              }
             }
           });
         }
@@ -860,7 +943,7 @@
       if (d.mode === 'human' && d.session_id) {
         sessionId = d.session_id;
         lastMsgId = 0;
-        _setHumanMode(d.status === 'active' ? 'active' : 'waiting');
+        _setHumanMode(d.status === 'active' ? 'active' : 'waiting', !!d.need_human);
       }
     } catch(e) {}
   }
@@ -899,7 +982,13 @@
 
   function _staff(name, text){
     var d = document.createElement('div'); d.className='dc-msg dc-staff';
-    d.innerHTML = '<div class="dc-mavatar" style="font-size:10px;font-weight:700;">NV</div><div class="dc-bgroup"><div class="dc-bubble">'+_fmt(text)+'</div><div class="dc-time">'+name+' · '+_now()+'</div></div>';
+    var isAuto = (name === 'Lễ tân tự động');
+    var isUrg  = (name === 'Hệ thống (Ưu tiên)');
+    var badge  = isAuto ? 'LT' : (isUrg ? '!' : 'NV');
+    var avStyle = isUrg
+      ? 'font-size:12px;font-weight:800;background:#dc2626;color:#fff;'
+      : (isAuto ? 'font-size:10px;font-weight:700;background:#B88B4A;color:#fff;' : 'font-size:10px;font-weight:700;background:#16a34a;color:#fff;');
+    d.innerHTML = '<div class="dc-mavatar" style="'+avStyle+'">'+badge+'</div><div class="dc-bgroup"><div class="dc-bubble">'+_fmt(text)+'</div><div class="dc-time">'+_esc(name)+' · '+_now()+'</div></div>';
     document.getElementById('dc-body').appendChild(d); _scroll();
   }
 

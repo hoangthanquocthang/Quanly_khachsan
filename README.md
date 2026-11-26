@@ -36,7 +36,7 @@
 - Đăng ký, đăng nhập, quên mật khẩu qua OTP Gmail (PHPMailer) + Image CAPTCHA.
 - Tích điểm & hạng thành viên (Member, Silver, Gold, Platinum) và quy đổi điểm khi đặt phòng.
 - Đặt món ăn từ thực đơn nhà hàng (QR, COD, cộng vào hóa đơn trả phòng), đánh giá phòng & thích món ăn.
-- Chatbot AI hỗ trợ tra cứu phòng, đặt phòng/đặt món nhanh và chuyển tiếp trò chuyện trực tiếp với lễ tân.
+- Hỗ trợ khách hàng thông minh **3 tầng**: Chatbot AI (tra cứu phòng trống, giá, chính sách, đơn cá nhân, đặt phòng/đặt món) → tự chuyển **Lễ tân tự động** khi vượt khả năng → đẩy ưu tiên cho **Lễ tân thật** tiếp quản kèm gợi ý trả lời AI.
 
 ### 2. Dành cho Quản trị viên (`/admin`)
 - Dashboard thống kê doanh thu, đặt phòng, đánh giá, người dùng.

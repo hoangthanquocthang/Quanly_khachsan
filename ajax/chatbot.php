@@ -775,94 +775,70 @@ if ($is_food_intent || $in_food_flow) {
 
 
 // ═══════════════════════════════════════════════════════════════
-// Q&A CHUNG: Groq LLM
+// Q&A CHUNG THÔNG MINH (Tầng 1): Groq LLM + Dữ liệu thật từ DB + Tự chuyển Lễ tân
 // ═══════════════════════════════════════════════════════════════
-$food_data = [];
-$fq = mysqli_query($con,"SELECT name,price,category FROM food_items WHERE status=1 ORDER BY category LIMIT 30");
-if ($fq) while($f=mysqli_fetch_assoc($fq)) $food_data[]=$f;
+require_once(__DIR__ . '/ai_helper.php');
 
-$fac_data = [];
-$faq = mysqli_query($con,"SELECT name FROM facilities LIMIT 10");
-if ($faq) while($fa=mysqli_fetch_assoc($faq)) $fac_data[]=$fa['name'];
+$ctx = dc_build_hotel_context($con, $user_id);
 
-$sq = mysqli_query($con,"SELECT site_title FROM settings WHERE sr_no=1");
-$hotel_name = ($sq && $sr=mysqli_fetch_assoc($sq)) ? $sr['site_title'] : 'DawnChill Hotel';
+$system_prompt = "Bạn là Trợ lý AI thông minh của {$ctx['hotel_name']}. Hãy trả lời khách bằng tiếng Việt thân thiện, tự nhiên, chính xác theo dữ liệu thật bên dưới (trình bày gọn dễ đọc bằng gạch đầu dòng và **in đậm**, KHÔNG dùng emoji).\n\n"
+    . $ctx['knowledge'] . "\n\n"
+    . "QUY TẮC QUAN TRỌNG:\n"
+    . "1. CHỈ dùng đúng thông tin thật ở trên (đúng giờ check-in 15:00, check-out 12:00, đúng giá phòng/món ăn, đúng chính sách cọc/hủy/trẻ em/điểm thưởng). KHÔNG bịa số liệu.\n"
+    . "2. Nếu khách muốn ĐẶT PHÒNG mới, hướng dẫn họ gõ 'tôi muốn đặt phòng' để dùng form đặt phòng tự động trong chat. Nếu khách muốn ĐẶT MÓN, hướng dẫn gõ 'đặt món' hoặc xem trang Ẩm thực.\n"
+    . "3. Nếu khách đã đăng nhập và hỏi về đơn đặt phòng, tiền cọc, số phòng, điểm thưởng của họ -> trả lời dựa trên phần 'Đơn đặt phòng gần nhất' ở trên.\n"
+    . "4. KHI NÀO PHẢI CHUYỂN SANG LỄ TÂN: Nếu câu hỏi vượt khả năng trả lời thông thường của chatbot (khiếu nại, sự cố phòng/thiết bị, tranh chấp thanh toán/chuyển khoản chưa xác nhận, yêu cầu duyệt cọc/hoàn tiền gấp, yêu cầu đặc biệt cần người duyệt, khách bực bội hoặc yêu cầu gặp lễ tân/nhân viên), hãy trả lời 1 câu trấn an ngắn gọn rồi thêm ĐÚNG chuỗi `[ESCALATE]` ở cuối cùng để hệ thống tự động kết nối bộ phận Lễ tân.";
 
-$cq = mysqli_query($con,"SELECT pn1,address FROM contact_details WHERE sr_no=1");
-$cr = ($cq && $cr2=mysqli_fetch_assoc($cq)) ? $cr2 : ['pn1'=>'','address'=>''];
-
-// Tổng hợp tình trạng phòng nhanh cho Groq context
-$today_rooms_detail = getRoomStatusDetail($con, date('Y-m-d'));
-$room_summary_for_ai = '';
-$by_type_summary = [];
-foreach ($today_rooms_detail as $rno => $info) {
-    $type = $info['room_type'];
-    if (!isset($by_type_summary[$type])) $by_type_summary[$type] = ['avail'=>0,'total'=>0];
-    $by_type_summary[$type]['total']++;
-    if ($info['state'] === 'available') $by_type_summary[$type]['avail']++;
+$messages = [['role' => 'system', 'content' => $system_prompt]];
+foreach (array_slice($history, -6) as $h) {
+    if (!isset($h['role'], $h['content'])) continue;
+    $role_clean = ($h['role'] === 'user') ? 'user' : 'assistant';
+    $messages[] = ['role' => $role_clean, 'content' => mb_substr((string)$h['content'], 0, 350, 'UTF-8')];
 }
-foreach ($by_type_summary as $type => $counts) {
-    $room_summary_for_ai .= "{$type}: còn {$counts['avail']}/{$counts['total']} phòng hôm nay. ";
-}
+$messages[] = ['role' => 'user', 'content' => $message];
 
-$rooms_brief = implode(', ', array_map(fn($r)=>$r['name'].' ('.number_format($r['price'],0,',','.').'đ)', $rooms_data));
-$food_brief  = implode(', ', array_column($food_data,'name'));
-$fac_brief   = implode(', ', $fac_data);
+$ai = dc_groq_chat($messages, 380, 0.35);
 
-$system_prompt = "Bạn là trợ lý của {$hotel_name}. Trả lời tiếng Việt, ngắn gọn.\n"
-    ."Phòng: {$rooms_brief}\nTình trạng hôm nay: {$room_summary_for_ai}\nMenu: {$food_brief}\nTiện nghi: {$fac_brief}\n"
-    ."ĐT: {$cr['pn1']} | Địa chỉ: {$cr['address']}\n"
-    ."Nếu user hỏi đặt phòng, bảo họ gõ 'tôi muốn đặt phòng'. KHÔNG tự làm flow đặt phòng.";
-
-$messages = [['role'=>'system','content'=>$system_prompt]];
-foreach (array_slice($history,-4) as $h) {
-    if (!isset($h['role'],$h['content'])) continue;
-    $messages[] = ['role'=>$h['role'],'content'=>mb_substr($h['content'],0,200)];
-}
-$messages[] = ['role'=>'user','content'=>$message];
-
-$api_key = getenv('GROQ_API_KEY') ?: '';
-if ($api_key === '') {
-    echo json_encode(['reply'=>'Trợ lý AI chưa được cấu hình API key. Bạn có thể hỏi tình trạng phòng, đặt phòng, đặt món hoặc chọn Gặp nhân viên để được hỗ trợ!'], JSON_UNESCAPED_UNICODE);
-    exit;
-}
-$models = ['qwen/qwen3.8-27b', 'openai/gpt-oss-20b', 'llama-3.1-8b-instant'];
-$response = false;
-$http_code = 0;
-
-foreach ($models as $model_name) {
-    $payload = json_encode([
-        'model'       => $model_name,
-        'messages'    => $messages,
-        'max_tokens'  => 300,
-        'temperature' => 0.4,
-    ], JSON_UNESCAPED_UNICODE);
-
-    $ch = curl_init("https://api.groq.com/openai/v1/chat/completions");
-    curl_setopt_array($ch,[
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_POST           => true,
-        CURLOPT_POSTFIELDS     => $payload,
-        CURLOPT_HTTPHEADER     => ['Content-Type: application/json','Authorization: Bearer '.$api_key],
-        CURLOPT_TIMEOUT        => 15,
-        CURLOPT_SSL_VERIFYPEER => false,
-    ]);
-    $response  = curl_exec($ch);
-    $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
-
-    if ($response !== false && $http_code === 200) {
-        break;
+if (!$ai['ok']) {
+    if ($ai['error'] === 'missing_api_key') {
+        echo json_encode(['reply' => 'Trợ lý AI chưa được cấu hình API key. Bạn có thể hỏi tình trạng phòng, đặt phòng, đặt món hoặc bấm **Gặp nhân viên** để được hỗ trợ!'], JSON_UNESCAPED_UNICODE);
+    } else {
+        echo json_encode([
+            'reply' => "Xin lỗi, trợ lý AI đang tạm bận. Mình đang chuyển bạn sang bộ phận **Lễ tân** để hỗ trợ ngay nhé! (Hoặc gọi Hotline **{$ctx['phone']}**)",
+            'auto_escalate' => $logged_in,
+            'escalate_reason' => 'ai_busy',
+        ], JSON_UNESCAPED_UNICODE);
     }
-}
-
-if ($response === false || $http_code !== 200) {
-    echo json_encode(['reply'=>'Xin lỗi, tôi đang bận. Vui lòng thử lại sau ít phút hoặc liên hệ lễ tân để được hỗ trợ!'], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
-$data  = json_decode($response, true);
-$raw_reply = $data['choices'][0]['message']['content'] ?? '';
-$raw_reply = preg_replace('/<think>.*?<\/think>/si', '', $raw_reply);
-$reply = trim($raw_reply) ?: 'Xin lỗi, tôi không thể trả lời lúc này.';
-echo json_encode(['reply'=>$reply], JSON_UNESCAPED_UNICODE);
+$raw_reply     = $ai['reply'];
+$auto_escalate = dc_should_escalate_from_bot($message, $raw_reply);
+$clean_reply   = trim(str_ireplace(['[ESCALATE]', '[NEED_HUMAN]'], '', $raw_reply));
+
+if ($auto_escalate) {
+    if ($logged_in) {
+        if ($clean_reply === '') {
+            $clean_reply = 'Vấn đề này cần bộ phận Lễ tân hỗ trợ trực tiếp hơn.';
+        }
+        $clean_reply .= "\n\nMình đang **tự động chuyển cuộc trò chuyện sang bộ phận Lễ tân** (kèm toàn bộ nội dung vừa trao đổi) để hỗ trợ bạn ngay nhé!";
+        echo json_encode([
+            'reply'           => $clean_reply,
+            'auto_escalate'   => true,
+            'escalate_reason' => 'bot_cannot_handle',
+        ], JSON_UNESCAPED_UNICODE);
+    } else {
+        if ($clean_reply === '') {
+            $clean_reply = 'Vấn đề này cần bộ phận Lễ tân kiểm tra trực tiếp cho bạn.';
+        }
+        $clean_reply .= "\n\nBạn vui lòng **đăng nhập** để hệ thống chuyển ngay sang Lễ tân trực tuyến, hoặc gọi Hotline 24/7 **{$ctx['phone']}** để được xử lý ngay nhé!";
+        echo json_encode([
+            'reply'         => $clean_reply,
+            'auto_escalate' => false,
+            'need_login'    => true,
+        ], JSON_UNESCAPED_UNICODE);
+    }
+    exit;
+}
+
+echo json_encode(['reply' => $clean_reply ?: 'Xin lỗi, tôi chưa hiểu rõ ý bạn. Bạn có thể nói rõ hơn hoặc bấm **Gặp nhân viên** nhé!'], JSON_UNESCAPED_UNICODE);
