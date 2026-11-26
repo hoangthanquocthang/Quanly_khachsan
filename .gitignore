@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.history/
+ajax/webhook_log.txt
+images/cccd/*
+!images/cccd/.gitkeep
+images/deposit_proofs/*
+!images/deposit_proofs/.gitkeep
+images/refund_qr/*
+!images/refund_qr/.gitkeep

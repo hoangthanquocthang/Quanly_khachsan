@@ -1,0 +1,1146 @@
+/* ============================================
+   ADMIN STYLES - DawnChill Theme
+   Phỏng theo giao diện nhanvien
+   ============================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap");
+
+/* ─── CSS VARIABLES ─── */
+:root {
+  --bg: #f5f6fa;
+  --surface: #ffffff;
+  --surface-2: #f8f9fc;
+  --border: #e8eaf0;
+  --border-soft: #f0f1f7;
+
+  --text-1: #1a1d2e;
+  --text-2: #4b5068;
+  --text-3: #8b91a8;
+
+  --gold: #b88b4a;
+  --gold-light: #f5efe4;
+  --gold-dark: #9a7340;
+
+  --blue: #3b6ef5;
+  --blue-light: #eef2ff;
+  --green: #16a34a;
+  --green-light: #f0fdf4;
+  --red: #dc2626;
+  --red-light: #fef2f2;
+  --amber: #d97706;
+  --amber-light: #fffbeb;
+  --purple: #7c3aed;
+  --purple-light: #f5f3ff;
+  --cyan: #0891b2;
+  --cyan-light: #ecfeff;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --shadow-sm:
+    0 1px 3px rgba(26, 29, 46, 0.06), 0 1px 2px rgba(26, 29, 46, 0.04);
+  --shadow: 0 4px 12px rgba(26, 29, 46, 0.08), 0 1px 3px rgba(26, 29, 46, 0.05);
+  --shadow-lg:
+    0 12px 32px rgba(26, 29, 46, 0.12), 0 4px 8px rgba(26, 29, 46, 0.06);
+
+  --sidebar-w: 240px;
+  --topbar-h: 60px;
+
+  /* Legacy compat */
+  --primary-color: #b88b4a;
+  --primary-hover: #9a7340;
+  --secondary-color: #f5efe4;
+  --accent-color: #fff8e1;
+  --white: #ffffff;
+  --black: #000000;
+  --gray-light: #f5f6fa;
+  --gray-dark: #4b5068;
+  --font-main: "Be Vietnam Pro", sans-serif;
+  --font-heading: "Be Vietnam Pro", sans-serif;
+  --base-font-size: 14px;
+}
+
+/* ─── RESET & BASE ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  font-family: "Be Vietnam Pro", sans-serif;
+  background: var(--bg);
+  color: var(--text-1);
+  font-size: 13.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-3);
+}
+
+/* ─── TYPOGRAPHY ─── */
+.h-font {
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Be Vietnam Pro", sans-serif;
+  color: var(--text-1);
+  margin: 0 0 0.5rem 0;
+  font-weight: 700;
+}
+h3 {
+  font-size: 1.4rem;
+}
+h4 {
+  font-size: 1.15rem;
+}
+
+/* ─── SIDEBAR ─── */
+#dashboard-menu {
+  width: var(--sidebar-w) !important;
+  background: var(--surface) !important;
+  border-right: 1px solid var(--border) !important;
+  min-height: 100vh;
+  padding-top: 0 !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  height: 100vh !important;
+  overflow-y: auto !important;
+  box-shadow: var(--shadow-sm) !important;
+  z-index: 200 !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-container {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Logo area */
+.menu-container > h4 {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--gold) !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.3px;
+  margin: 0 !important;
+  line-height: 1.3;
+}
+
+/* Menu toggle button - mobile */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-2);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px 20px;
+}
+
+/* Nav list */
+.menu-list {
+  list-style: none;
+  padding: 10px 10px;
+  margin: 0;
+  flex: 1;
+}
+
+.menu-list li {
+  margin-bottom: 2px;
+}
+
+.menu-list > li > a,
+.menu-list > li > .collapse-btn {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  color: var(--text-2);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.18s ease;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-list > li > a:hover,
+.menu-list > li > .collapse-btn:hover {
+  color: var(--text-1);
+  background: var(--surface-2);
+}
+
+.menu-list > li > a.active-link {
+  color: var(--gold-dark);
+  background: var(--gold-light);
+  font-weight: 700;
+  position: relative;
+}
+.menu-list > li > a.active-link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 20px;
+  background: var(--gold);
+  border-radius: 0 3px 3px 0;
+}
+
+/* Collapse toggle */
+.collapse-btn {
+  justify-content: space-between !important;
+}
+
+/* Sub-menu */
+.collapse {
+  display: none;
+}
+.collapse.show {
+  display: block;
+}
+
+.sub-menu {
+  list-style: none;
+  padding: 4px 0 4px 10px;
+  border: none !important;
+  border-radius: 0 !important;
+  margin-top: 2px !important;
+}
+
+.sub-menu li a {
+  display: block;
+  padding: 8px 12px;
+  color: var(--text-3);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: all 0.18s ease;
+}
+
+.sub-menu li a:hover {
+  color: var(--text-1);
+  background: var(--surface-2);
+}
+
+/* ─── TOPBAR ─── */
+.topbar {
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--border) !important;
+  color: var(--text-1) !important;
+  padding: 0 28px !important;
+  height: var(--topbar-h) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: var(--sidebar-w) !important;
+  right: 0 !important;
+  z-index: 100 !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.topbar h5 {
+  margin: 0 !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  color: var(--gold) !important;
+  letter-spacing: -0.3px;
+}
+
+.btn-logout {
+  background: transparent !important;
+  color: var(--red) !important;
+  border: 1px solid #fecaca !important;
+  padding: 7px 16px !important;
+  border-radius: var(--radius-sm) !important;
+  text-decoration: none !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  transition: 0.18s !important;
+}
+.btn-logout:hover {
+  background: var(--red-light) !important;
+  border-color: var(--red) !important;
+}
+
+/* ─── MAIN CONTENT ─── */
+#main-content {
+  margin-left: var(--sidebar-w) !important;
+  width: calc(100% - var(--sidebar-w)) !important;
+  margin-top: var(--topbar-h) !important;
+  padding: 28px 28px !important;
+  min-height: calc(100vh - var(--topbar-h));
+  transition: margin 0.3s ease;
+}
+
+#main-content .col-10 {
+  width: 100%;
+  margin-left: 0;
+}
+
+/* ─── DASH CARDS (dashboard tiles) ─── */
+#main-content .dash-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.card {
+  border: none;
+  background: transparent;
+}
+
+.dash-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: 20px 22px !important;
+  box-shadow: var(--shadow-sm) !important;
+  position: relative;
+  overflow: hidden;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.dash-card:hover {
+  box-shadow: var(--shadow) !important;
+  transform: translateY(-2px);
+}
+.dash-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: 0 var(--radius-lg) 0 80px;
+  opacity: 0.07;
+}
+
+.dash-card h6 {
+  font-size: 10.5px !important;
+  color: var(--text-3) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 10px !important;
+}
+.dash-card h1 {
+  font-size: 32px !important;
+  margin: 0 !important;
+  font-weight: 800 !important;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.dash-success {
+  border-top: 3px solid var(--green) !important;
+}
+.dash-success h1 {
+  color: var(--green) !important;
+}
+.dash-success::after {
+  background: var(--green) !important;
+}
+
+.dash-warning {
+  border-top: 3px solid var(--amber) !important;
+}
+.dash-warning h1 {
+  color: var(--amber) !important;
+}
+.dash-warning::after {
+  background: var(--amber) !important;
+}
+
+.dash-info {
+  border-top: 3px solid var(--blue) !important;
+}
+.dash-info h1 {
+  color: var(--blue) !important;
+}
+.dash-info::after {
+  background: var(--blue) !important;
+}
+
+.dash-primary {
+  border-top: 3px solid var(--gold) !important;
+}
+.dash-primary h1 {
+  color: var(--gold) !important;
+}
+.dash-primary::after {
+  background: var(--gold) !important;
+}
+
+.dash-danger {
+  border-top: 3px solid var(--red) !important;
+}
+.dash-danger h1 {
+  color: var(--red) !important;
+}
+.dash-danger::after {
+  background: var(--red) !important;
+}
+
+/* ─── TABLES ─── */
+table,
+.table {
+  font-size: 13px;
+  width: 100%;
+  border-collapse: collapse;
+}
+table th {
+  font-weight: 700;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-3);
+  padding: 13px 16px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: middle;
+  color: var(--text-1);
+}
+tbody tr:last-child td {
+  border-bottom: none;
+}
+tbody tr:hover {
+  background: var(--surface-2);
+  transition: background 0.12s;
+}
+
+.table-container,
+.rooms-container,
+.card-body {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  padding: 0 !important;
+}
+
+/* ─── FORM ELEMENTS ─── */
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+textarea,
+select,
+.form-control,
+.form-select {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 13px !important;
+  padding: 9px 12px !important;
+  border-radius: var(--radius-sm) !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--text-1) !important;
+  outline: none !important;
+  transition: 0.18s !important;
+  width: 100%;
+}
+input:focus,
+textarea:focus,
+select:focus,
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 3px rgba(184, 139, 74, 0.12) !important;
+}
+
+/* Remove spinner for number */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-2);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+/* ─── BUTTONS ─── */
+.btn {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  padding: 8px 16px !important;
+  border-radius: var(--radius-sm) !important;
+  border: none !important;
+  cursor: pointer;
+  transition: 0.18s;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+}
+
+.btn-primary,
+.custom-bg {
+  background: var(--gold) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 6px rgba(184, 139, 74, 0.3);
+}
+.btn-primary:hover,
+.custom-bg:hover {
+  background: var(--gold-dark) !important;
+  box-shadow: 0 4px 12px rgba(184, 139, 74, 0.35);
+}
+
+.btn-success {
+  background: var(--green) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+}
+.btn-success:hover {
+  background: #15803d !important;
+}
+
+.btn-danger,
+.btn-delete {
+  background: var(--red-light) !important;
+  border: 1px solid #fecaca !important;
+  color: var(--red) !important;
+}
+.btn-danger:hover,
+.btn-delete:hover {
+  background: var(--red) !important;
+  color: #fff !important;
+}
+
+.btn-info {
+  background: var(--blue-light) !important;
+  border: 1px solid #bfdbfe !important;
+  color: var(--blue) !important;
+}
+.btn-info:hover {
+  background: var(--blue) !important;
+  color: #fff !important;
+}
+
+.btn-warning {
+  background: var(--amber-light) !important;
+  border: 1px solid #fde68a !important;
+  color: var(--amber) !important;
+}
+.btn-warning:hover {
+  background: var(--amber) !important;
+  color: #fff !important;
+}
+
+.btn-secondary {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-2) !important;
+}
+.btn-secondary:hover {
+  background: var(--border) !important;
+}
+
+.btn-sm {
+  padding: 5px 10px !important;
+  font-size: 11.5px !important;
+}
+
+/* Action buttons */
+.btn-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px !important;
+  border-radius: var(--radius-sm) !important;
+  border: none;
+  cursor: pointer;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 12px !important;
+  font-weight: 600;
+  transition: 0.18s;
+}
+.btn-edit {
+  background: var(--blue-light) !important;
+  color: var(--blue) !important;
+  border: 1px solid #bfdbfe !important;
+}
+.btn-edit:hover {
+  background: var(--blue) !important;
+  color: #fff !important;
+}
+
+.btn-images {
+  background: var(--cyan-light) !important;
+  color: var(--cyan) !important;
+  border: 1px solid #a5f3fc !important;
+}
+.btn-images:hover {
+  background: var(--cyan) !important;
+  color: #fff !important;
+}
+
+.btn-custom:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 110, 245, 0.15);
+}
+
+/* ─── MODAL ─── */
+.modal {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background: rgba(26, 29, 46, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 1200;
+}
+.modal.show {
+  display: block;
+}
+
+.modal .modal-dialog {
+  margin: 5% auto;
+  max-width: 900px;
+}
+
+.modal .modal-content {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  padding: 0;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal .modal-header {
+  padding: 20px 28px 16px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.modal .modal-header .modal-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-1);
+}
+.modal .modal-header .btn-close {
+  opacity: 0.5;
+}
+
+.modal .modal-body {
+  padding: 24px 28px;
+}
+.modal .modal-body label {
+  display: block;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  color: var(--text-2);
+}
+.modal .modal-body .row {
+  gap: 8px;
+}
+
+.modal .modal-footer {
+  padding: 16px 28px 20px;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ─── BADGES ─── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.badge-success,
+.bg-success {
+  background: var(--green-light) !important;
+  color: var(--green) !important;
+}
+.badge-danger,
+.bg-danger {
+  background: var(--red-light) !important;
+  color: var(--red) !important;
+}
+.badge-warning,
+.bg-warning {
+  background: var(--amber-light) !important;
+  color: var(--amber) !important;
+}
+.badge-info,
+.bg-info {
+  background: var(--blue-light) !important;
+  color: var(--blue) !important;
+}
+.badge-primary,
+.bg-primary {
+  background: var(--gold-light) !important;
+  color: var(--gold-dark) !important;
+}
+
+/* ─── ALERTS ─── */
+.custom-alert {
+  position: fixed;
+  top: 80px;
+  right: 25px;
+  z-index: 2000;
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  box-shadow: var(--shadow-lg);
+  font-weight: 600;
+  font-size: 13px;
+}
+.alert-success {
+  background: var(--green-light);
+  border: 1px solid #bbf7d0;
+  color: var(--green);
+}
+.alert-danger {
+  background: var(--red-light);
+  border: 1px solid #fecaca;
+  color: var(--red);
+}
+
+/* ─── PAGE HEADING ─── */
+#main-content h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-1);
+  letter-spacing: -0.4px;
+  margin-bottom: 20px;
+}
+
+/* Period select on dashboard */
+#global_period {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-1);
+  font-size: 13px;
+  font-family: "Be Vietnam Pro", sans-serif;
+  cursor: pointer;
+}
+
+/* ─── ROOMS CSS ─── */
+.rooms-container {
+  padding: 24px !important;
+  background: var(--surface) !important;
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.rooms-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.rooms-title {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-1);
+  margin: 0;
+}
+
+.btn-add-room {
+  padding: 9px 18px;
+  background: var(--gold);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 13px;
+  box-shadow: 0 2px 6px rgba(184, 139, 74, 0.3);
+}
+.btn-add-room:hover {
+  background: var(--gold-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(184, 139, 74, 0.35);
+}
+
+/* ─── IMAGE PREVIEWS ─── */
+#add-room-previews {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.preview-item {
+  width: 90px;
+  height: 70px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  position: relative;
+}
+.preview-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.preview-item button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: var(--red);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 2px 6px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+/* ─── UTILITY ─── */
+.h-line {
+  width: 150px;
+  height: 2px;
+  margin: 0 auto;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+.col-2 {
+  width: 20%;
+  padding: 0 8px;
+}
+.col-3 {
+  width: 25%;
+  padding: 0 8px;
+}
+.col-10 {
+  width: 100%;
+  padding: 0 8px;
+}
+.col-4 {
+  width: 33.333%;
+  padding: 0 8px;
+}
+.col-6 {
+  width: 50%;
+  padding: 0 8px;
+}
+.col-12 {
+  width: 100%;
+  padding: 0 8px;
+}
+.mb-4 {
+  margin-bottom: 24px;
+}
+.mb-3 {
+  margin-bottom: 16px;
+}
+.mt-3 {
+  margin-top: 16px;
+}
+.d-flex {
+  display: flex;
+}
+.align-items-center {
+  align-items: center;
+}
+.justify-content-between {
+  justify-content: space-between;
+}
+.gap-2 {
+  gap: 8px;
+}
+.text-center {
+  text-align: center;
+}
+.fw-bold {
+  font-weight: 700;
+}
+.text-muted {
+  color: var(--text-3);
+}
+.me-2 {
+  margin-right: 8px;
+}
+.ms-2 {
+  margin-left: 8px;
+}
+.p-3 {
+  padding: 16px;
+}
+.mt-2 {
+  margin-top: 8px;
+}
+
+/* ─── RESPONSIVE ─── */
+@media screen and (max-width: 991px) {
+  #dashboard-menu {
+    width: 100% !important;
+    height: auto !important;
+    position: relative !important;
+  }
+  .topbar {
+    left: 0 !important;
+    position: fixed !important;
+  }
+  #main-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+    margin-top: calc(var(--topbar-h) + 8px) !important;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .col-3,
+  .col-4 {
+    width: 50%;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .col-3,
+  .col-4,
+  .col-6 {
+    width: 100%;
+  }
+}
+
+/* ─── OVERRIDES: thắng inline <style> trong từng trang ─── */
+
+/* Reset inline body overrides */
+body {
+  background: var(--bg) !important;
+  font-family: "Be Vietnam Pro", sans-serif !important;
+  color: var(--text-1) !important;
+}
+
+/* col-lg-10 used as main wrapper in many pages */
+.col-lg-10 {
+  width: 100% !important;
+  margin-left: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+/* Card overrides */
+.card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-sm) !important;
+  margin-bottom: 20px !important;
+}
+.card-body {
+  padding: 24px !important;
+}
+
+/* Tab bar (new_bookings etc) */
+.tab-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border) !important;
+  padding-bottom: 0;
+}
+.tab-btn {
+  padding: 9px 18px;
+  border: none;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-family: "Be Vietnam Pro", sans-serif;
+  border-radius: 0;
+  transition: 0.18s;
+}
+.tab-btn:hover {
+  color: var(--text-1);
+}
+.tab-btn.active {
+  color: var(--gold-dark);
+  border-bottom-color: var(--gold);
+  font-weight: 700;
+}
+
+/* btn-dark override */
+.btn-dark {
+  background: var(--text-1) !important;
+  color: #fff !important;
+  border-radius: 99px !important;
+}
+.btn-dark:hover {
+  background: #000 !important;
+}
+
+/* text-end */
+.text-end {
+  text-align: right;
+  margin-bottom: 14px;
+}
+
+/* Staff modal override */
+.modal.show {
+  display: flex !important;
+}
+.modal-dialog {
+  background: var(--surface) !important;
+  border-radius: var(--radius-xl) !important;
+  width: 520px;
+  max-width: 95vw;
+  box-shadow: var(--shadow-lg) !important;
+  margin: auto;
+}
+.modal-header {
+  padding: 18px 24px !important;
+  border-bottom: 1px solid var(--border-soft) !important;
+}
+.modal-title {
+  margin: 0 !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  color: var(--text-1) !important;
+}
+.modal-body {
+  padding: 20px 24px !important;
+}
+.modal-footer {
+  padding: 14px 24px !important;
+  border-top: 1px solid var(--border-soft) !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+}
+
+/* Role tags */
+.role-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.role-manager {
+  background: var(--purple-light) !important;
+  color: var(--purple) !important;
+}
+.role-le_tan {
+  background: var(--blue-light) !important;
+  color: var(--blue) !important;
+}
+.role-don_phong {
+  background: var(--green-light) !important;
+  color: var(--green) !important;
+}
+.role-bep_truong {
+  background: #fff7ed !important;
+  color: #ea580c !important;
+}
+.role-bep_phu {
+  background: var(--amber-light) !important;
+  color: var(--amber) !important;
+}
+
+/* Page header pattern */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.page-header h4 {
+  margin: 0 !important;
+  font-weight: 800;
+}
+
+/* Search/filter inputs */
+input[type="search"],
+.search-input {
+  font-family: "Be Vietnam Pro", sans-serif;
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  background: var(--surface);
+  color: var(--text-1);
+  outline: none;
+  transition: 0.18s;
+}
+input[type="search"]:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184, 139, 74, 0.12);
+}

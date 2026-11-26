@@ -1,0 +1,126 @@
+/* ============================================
+   GLOBAL STYLES - Eco-Friendly Stay Theme
+   ============================================ */
+
+/* Color Palette */
+:root {
+  /* Primary: Forest green */
+  --primary-color: #B88B4A;
+  --primary-hover: #7a5c2e;
+  
+  /* Secondary: Light moss green */
+  --secondary-color: #fdf6e9;
+  
+  /* Accent: Cream */
+  --accent-color: #FFF8E1;
+  
+  /* Background: Earthy tan */
+  --bg-tan: #DDA15E;
+  
+  /* Neutral colors */
+  --white: #ffffff;
+  --black: #000000;
+  --gray-light: #f1f1f1;
+  --gray-dark: #242424;
+  
+  /* Font sizing */
+  --font-main: 'Lato', sans-serif;
+  --font-heading: 'Merriweather', serif;
+}
+
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+
+* {
+  font-family: var(--font-main);
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+
+.h-font {
+  font-family: var(--font-heading);
+}
+
+/* ============================================
+   FORM ELEMENTS
+   ============================================ */
+
+/* Remove spinner buttons from number inputs */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.custom-bg {
+  background-color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  transition: all 0.3s ease;
+}
+
+.custom-bg:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.h-line {
+  width: 150px;
+      height: 1.7px;
+  margin: 0 auto;
+  background-color: var(--primary-color);
+}
+
+.custom-alert {
+  position: fixed;
+  top: 80px;
+  right: 25px;
+  z-index: 1111;
+}
+
+/* Modal fallback: app uses Bootstrap CSS classes, but modal behavior is handled locally. */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1055;
+  overflow-x: hidden;
+  overflow-y: auto;
+  outline: 0;
+}
+
+.modal.show {
+  display: block;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background-color: #000;
+}
+
+.modal-backdrop.show {
+  opacity: 0.5;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
