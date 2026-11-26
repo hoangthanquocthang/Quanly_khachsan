@@ -204,7 +204,7 @@
         <h2 class="fw-bold h-font">VỀ CHÚNG TÔI</h2>
         <div class="h-line"></div>
         <p class="about-intro">
-            Sinh viên K47 - Trường Đại Quy Nhơn - Khoa Công nghệ Thông tin <br>
+            Sinh viên K47 - Trường Đại học Quy Nhơn - Khoa Công nghệ Thông tin <br>
             Nhóm 2
         </p>
     </div>

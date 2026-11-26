@@ -72,7 +72,7 @@
         "SELECT `status` FROM `room_numbers`
          WHERE `room_id`=$room_id AND `room_no`='$rno_escaped' LIMIT 1 FOR UPDATE"
       ));
-      if($clean_q && intval($clean_q['status']) == 2) {
+      if($clean_q && intval($clean_q['status']) != 1) {
         mysqli_rollback($con);
         $_SESSION['room']['available'] = false;
         redirect("confirm_booking.php?id=$room_id&room_no=".urlencode($room_no));
@@ -150,7 +150,7 @@
 
     insert($query1,[$CUST_ID,$room_id,$frm_data['checkin'],
       $frm_data['checkout'],'booked',$ORDER_ID,$TXN_FINAL,'TXN_SUCCESS',
-      'Payment successful', 0, $DEPOSIT_AMOUNT, 'unpaid', $use_points, $points_discount],'iisssssissidii');
+      'Payment successful', 0, $DEPOSIT_AMOUNT, 'unpaid', $use_points, $points_discount],'iissssissidsii');
 
     $booking_id = mysqli_insert_id($con);
 
@@ -166,7 +166,7 @@
                [$use_points, $CUST_ID], 'ii');
         insert("INSERT INTO `loyalty_transactions` (`user_id`,`booking_id`,`type`,`points`,`note`) VALUES (?,?,?,?,?)",
                [$CUST_ID, $booking_id, 'redeem', -$use_points,
-                'Dùng điểm giảm ' . number_format($points_discount,0,',','.') . 'đ cho đơn #'.$ORDER_ID], 'iiiss');
+                'Dùng điểm giảm ' . number_format($points_discount,0,',','.') . 'đ cho đơn #'.$ORDER_ID], 'iisds');
     }
     // ──────────────────────────────────────────────────────────
 

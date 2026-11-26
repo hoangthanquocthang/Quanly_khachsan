@@ -142,8 +142,16 @@ if (isset($_POST["hotel_stats"])) {
     $guests_in_house = $r2 ? (int)(mysqli_fetch_assoc($r2)["c"] ?? 0) : 0;
 
     $r4 = mysqli_query($con,
-        "SELECT COUNT(DISTINCT TRIM(room_no)) c FROM cleaning_tasks
-         WHERE status IN('pending','in_progress') AND DATE(created_at) >= CURDATE()");
+        "SELECT COUNT(DISTINCT room_no) c FROM (
+            SELECT TRIM(rn.room_no) AS room_no
+            FROM room_numbers rn
+            JOIN rooms r ON r.id = rn.room_id
+            WHERE r.status=1 AND r.removed=0 AND rn.status=2
+            UNION
+            SELECT TRIM(room_no) AS room_no
+            FROM cleaning_tasks
+            WHERE status IN('pending','in_progress') AND DATE(created_at) >= CURDATE()
+        ) t");
     $rooms_cleaning = $r4 ? (int)(mysqli_fetch_assoc($r4)["c"] ?? 0) : 0;
 
     $r_res = mysqli_query($con,

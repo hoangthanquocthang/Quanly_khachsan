@@ -268,7 +268,7 @@
               // Ghi lịch sử
               insert("INSERT INTO `loyalty_transactions` (`user_id`,`booking_id`,`type`,`points`,`note`)
                       VALUES (?,?,?,?,?)",
-                     [$uid, $booking_id, 'earn', $earn_pts, 'Tích điểm trả phòng #' . $booking_id], 'iiiss');
+                     [$uid, $booking_id, 'earn', $earn_pts, 'Tích điểm trả phòng #' . $booking_id], 'iisds');
           }
           echo 1;
       } else {

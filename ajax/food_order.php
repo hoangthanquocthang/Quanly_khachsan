@@ -7,6 +7,7 @@ ob_end_clean();
 if(session_status() === PHP_SESSION_NONE) session_start();
 
 $con = $GLOBALS['con'];
+if (empty($is_cloud_db)) {
 mysqli_query($con, "CREATE TABLE IF NOT EXISTS `food_items` (
   `id` int(11) NOT NULL AUTO_INCREMENT, `name` varchar(150) NOT NULL,
   `description` text DEFAULT NULL, `price` int(11) NOT NULL DEFAULT 0,
@@ -42,6 +43,7 @@ mysqli_query($con, "CREATE TABLE IF NOT EXISTS `food_likes` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `user_food` (`user_id`, `food_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+}
 
 // Lấy danh sách booking đang check-in của user (arrival=1, booked)
 if(isset($_GET['fetch_bookings'])) {

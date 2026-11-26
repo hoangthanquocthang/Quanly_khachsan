@@ -58,11 +58,13 @@
     }
     // Không có ảnh vẫn tiếp tục — Casso webhook sẽ tự xác nhận
 
-    // Tự thêm cột nếu chưa có
-    mysqli_query($con, "ALTER TABLE `booking_order`
-      ADD COLUMN IF NOT EXISTS `deposit_proof` varchar(200) DEFAULT NULL,
-      ADD COLUMN IF NOT EXISTS `deposit_proof_status` varchar(20) NOT NULL DEFAULT 'pending'
-      COMMENT 'pending=chờ duyệt,approved=đã duyệt,rejected=từ chối'");
+    // Tự thêm cột nếu chưa có (chỉ chạy cục bộ XAMPP)
+    if (empty($is_cloud_db)) {
+      mysqli_query($con, "ALTER TABLE `booking_order`
+        ADD COLUMN IF NOT EXISTS `deposit_proof` varchar(200) DEFAULT NULL,
+        ADD COLUMN IF NOT EXISTS `deposit_proof_status` varchar(20) NOT NULL DEFAULT 'pending'
+        COMMENT 'pending=chờ duyệt,approved=đã duyệt,rejected=từ chối'");
+    }
 
     // Cập nhật: lưu ảnh + đặt trạng thái pending_verification (chờ lễ tân xác nhận)
     $query = "UPDATE `booking_order`

@@ -69,7 +69,7 @@ if (isset($_POST['adjust_points'])) {
 
     update("UPDATE `user_cred` SET `loyalty_points`=?, `total_points_earned`=? WHERE `id`=?", [$new_pts, $new_total, $uid], 'iii');
     insert("INSERT INTO `loyalty_transactions` (`user_id`,`type`,`points`,`note`) VALUES (?,?,?,?)",
-           [$uid, 'adjust', $delta, $note], 'iiss');
+           [$uid, 'adjust', $delta, $note], 'isds');
     echo 1;
     exit;
 }

@@ -826,25 +826,35 @@ if ($api_key === '') {
     echo json_encode(['reply'=>'Trợ lý AI chưa được cấu hình API key. Bạn có thể hỏi tình trạng phòng, đặt phòng, đặt món hoặc chọn Gặp nhân viên để được hỗ trợ!'], JSON_UNESCAPED_UNICODE);
     exit;
 }
-$payload = json_encode([
-    'model'       => 'llama-3.1-8b-instant',
-    'messages'    => $messages,
-    'max_tokens'  => 250,
-    'temperature' => 0.4,
-], JSON_UNESCAPED_UNICODE);
+$models = ['qwen/qwen3.8-27b', 'openai/gpt-oss-20b', 'llama-3.1-8b-instant'];
+$response = false;
+$http_code = 0;
 
-$ch = curl_init("https://api.groq.com/openai/v1/chat/completions");
-curl_setopt_array($ch,[
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_POST           => true,
-    CURLOPT_POSTFIELDS     => $payload,
-    CURLOPT_HTTPHEADER     => ['Content-Type: application/json','Authorization: Bearer '.$api_key],
-    CURLOPT_TIMEOUT        => 15,
-    CURLOPT_SSL_VERIFYPEER => false,
-]);
-$response  = curl_exec($ch);
-$http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
+foreach ($models as $model_name) {
+    $payload = json_encode([
+        'model'       => $model_name,
+        'messages'    => $messages,
+        'max_tokens'  => 300,
+        'temperature' => 0.4,
+    ], JSON_UNESCAPED_UNICODE);
+
+    $ch = curl_init("https://api.groq.com/openai/v1/chat/completions");
+    curl_setopt_array($ch,[
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_POST           => true,
+        CURLOPT_POSTFIELDS     => $payload,
+        CURLOPT_HTTPHEADER     => ['Content-Type: application/json','Authorization: Bearer '.$api_key],
+        CURLOPT_TIMEOUT        => 15,
+        CURLOPT_SSL_VERIFYPEER => false,
+    ]);
+    $response  = curl_exec($ch);
+    $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+
+    if ($response !== false && $http_code === 200) {
+        break;
+    }
+}
 
 if ($response === false || $http_code !== 200) {
     echo json_encode(['reply'=>'Xin lỗi, tôi đang bận. Vui lòng thử lại sau ít phút hoặc liên hệ lễ tân để được hỗ trợ!'], JSON_UNESCAPED_UNICODE);
@@ -852,5 +862,7 @@ if ($response === false || $http_code !== 200) {
 }
 
 $data  = json_decode($response, true);
-$reply = trim($data['choices'][0]['message']['content'] ?? 'Xin lỗi, tôi không thể trả lời lúc này.');
+$raw_reply = $data['choices'][0]['message']['content'] ?? '';
+$raw_reply = preg_replace('/<think>.*?<\/think>/si', '', $raw_reply);
+$reply = trim($raw_reply) ?: 'Xin lỗi, tôi không thể trả lời lúc này.';
 echo json_encode(['reply'=>$reply], JSON_UNESCAPED_UNICODE);

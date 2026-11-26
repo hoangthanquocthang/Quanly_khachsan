@@ -63,7 +63,7 @@
                                 <div class="table-responsive">
                                     <table class="table table-hover text-center">
                                         <thead>
-                                            <tr class="bg-dark text-light">
+                                            <tr style="background:#faf5eb;color:#7a5c2e;">
                                                 <th>#</th>
                                                 <th>Tên</th>
                                                 <th>Nhóm</th>
@@ -140,7 +140,7 @@
                         <div class="table-responsive">
                             <table class="table table-hover text-center">
                                 <thead>
-                                    <tr class="bg-dark text-light">
+                                    <tr style="background:#faf5eb;color:#7a5c2e;">
                                         <th>#</th>
                                         <th>Khách</th>
                                         <th>Phòng</th>

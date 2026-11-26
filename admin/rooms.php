@@ -68,11 +68,15 @@
     }
 
     .table1 th {
-        background: #000 !important;
-        color: #fff !important;
+        background: #faf5eb !important;
+        color: #7a5c2e !important;
+        border-bottom: 1.5px solid #e6d5b8 !important;
         text-align: center;
         padding: 14px 10px !important;
-        font-size: 0.95rem;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
     }
 
     .table1 td {
@@ -696,7 +700,7 @@
                     <div class="table-responsive-lg" style="height: 350px; overflow-y: scroll;">
                         <table class="table table-hover border text-center">
                             <thead>
-                                <tr class="bg-dark text-light sticky-top">
+                                <tr class="sticky-top" style="background:#faf5eb;color:#7a5c2e;">
                                     <th scope="col" width="60%">Image</th>
                                     <th scope="col">Thumb</th>
                                     <th scope="col">Thao tác</th>
