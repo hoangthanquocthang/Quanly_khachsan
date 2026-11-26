@@ -111,15 +111,15 @@ function openCheckin(bid, name, phone, room, ci, co, dep, payStatus, bookedAt) {
 }
 async function submitCheckin() {
   if (currentCheckinPayStatus !== 'deposited' && currentCheckinPayStatus !== 'paid' && currentCheckinPayStatus !== 'pending_verification') {
-    toast('error','Chưa thanh toán cọc!','Khách hàng chưa thanh toán tiền cọc. Vui lòng yêu cầu khách thanh toán cọc trước khi nhận phòng.','error');
+    toast('','Chưa thanh toán cọc!','Khách hàng chưa thanh toán tiền cọc. Vui lòng yêu cầu khách thanh toán cọc trước khi nhận phòng.','danger');
     return;
   }
   const r = await postText({assign_room:'', booking_id:currentCheckinId});
   closeModal('modal-checkin');
   if (r.trim()==='1') { toast('','Nhận phòng thành công!','','success'); loadNewBookings(''); loadActiveBookings(''); pollCounts(); }
-  else if (r.trim()==='2') { toast('error','Chưa thanh toán cọc!','Không thể nhận phòng vì khách chưa thanh toán tiền cọc.','error'); }
-  else if (r.trim()==='3') { toast('error','Chưa đến ngày nhận phòng!','Chỉ được check-in vào đúng ngày đặt phòng trở đi.','error'); }
-  else toast('','Lỗi','Không thể nhận phòng','info');
+  else if (r.trim()==='2') { toast('','Chưa thanh toán cọc!','Không thể nhận phòng vì khách chưa thanh toán tiền cọc.','danger'); }
+  else if (r.trim()==='3') { toast('','Chưa đến ngày nhận phòng!','Chỉ được check-in vào đúng ngày đặt phòng trở đi.','warning'); }
+  else toast('','Lỗi','Không thể nhận phòng','danger');
 }
 
 function openCheckout(bid, name, room_no, co) {
@@ -253,14 +253,14 @@ async function approveDeposit(bid) {
   if (!confirm('Xác nhận duyệt cọc cho đơn #' + bid + '?')) return;
   const r = await postText({approve_deposit:'', booking_id:bid});
   if (r.trim()==='1') { toast('','Đã duyệt cọc!','Khách hàng có thể nhận phòng','success'); loadDepositProofs(); pollCounts(); }
-  else toast('error','Lỗi','Không thể duyệt','info');
+  else toast('','Lỗi','Không thể duyệt','danger');
 }
 
 async function rejectDeposit(bid) {
   if (!confirm('Từ chối ảnh này? Khách sẽ phải gửi lại.')) return;
   const r = await postText({reject_deposit:'', booking_id:bid});
   if (r.trim()==='1') { toast('','Đã từ chối','Khách sẽ cần gửi lại ảnh','info'); loadDepositProofs(); }
-  else toast('error','Lỗi','Không thể từ chối','info');
+  else toast('','Lỗi','Không thể từ chối','danger');
 }
 
 pollCounts();

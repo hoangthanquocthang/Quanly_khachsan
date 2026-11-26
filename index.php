@@ -1054,7 +1054,7 @@
                 <div class="contact-info-card">
                     <h5 style="margin-top:0;">Tổng đài viên</h5>
                     <a href="tel:+<?php echo $contact_r['pn1'] ?>" class="contact-link">
-                        <i class="bi bi-telephone-fill" style="color:#27724b;"></i> +<?php echo $contact_r['pn1'] ?>
+                        <i class="bi bi-telephone-fill" style="color:#B88B4A;"></i> +<?php echo $contact_r['pn1'] ?>
                     </a>
                 </div>
                 <div class="contact-info-card">

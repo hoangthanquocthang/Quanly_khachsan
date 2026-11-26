@@ -6,8 +6,8 @@ function switchTab(tab, el) {
     b.style.color = "#6c757d";
     b.style.borderBottom = "3px solid transparent";
   });
-  el.style.color = "#007bff";
-  el.style.borderBottom = "3px solid #007bff";
+  el.style.color = "#B88B4A";
+  el.style.borderBottom = "3px solid #B88B4A";
   get_bookings(document.querySelector("input.form-control").value);
 }
 

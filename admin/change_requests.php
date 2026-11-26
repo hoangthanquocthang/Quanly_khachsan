@@ -146,7 +146,7 @@
     }
 
     .badge-type.early_checkout {
-        background: #0891b2;
+        background: #B88B4A;
     }
 
     .badge-status {

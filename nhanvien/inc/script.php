@@ -23,9 +23,14 @@ function postText(payload){
 // ── Toast ────────────────────────────────────────────────────────────
 function toast(icon,title,msg,type='info',dur=4000){
   const area=document.getElementById('toast-area');
+  if (icon === 'error') { icon = ''; if (type === 'info') type = 'danger'; }
+  const dotColors = { success:'#16a34a', warning:'#d97706', danger:'#dc2626', info:'#B88B4A' };
+  const iconHtml = icon
+    ? `<span class="t-icon">${icon}</span>`
+    : `<span style="width:9px;height:9px;border-radius:50%;background:${dotColors[type]||'#B88B4A'};flex-shrink:0;margin-top:6px;"></span>`;
   const d=document.createElement('div');
   d.className=`toast toast-${type}`;
-  d.innerHTML=`<span class="t-icon">${icon}</span><div><div class="t-title">${title}</div>${msg?`<div class="t-msg">${msg}</div>`:''}</div>`;area.appendChild(d);
+  d.innerHTML=`${iconHtml}<div><div class="t-title">${title}</div>${msg?`<div class="t-msg">${msg}</div>`:''}</div>`;area.appendChild(d);
   setTimeout(()=>{d.style.opacity='0';d.style.transform='translateX(40px)';d.style.transition='.3s';setTimeout(()=>d.remove(),300);},dur);
 }
 
@@ -34,8 +39,8 @@ function showModal(id){document.getElementById(id).classList.add('show');}
 function closeModal(id){document.getElementById(id).classList.remove('show');}
 
 // ── Table helpers ────────────────────────────────────────────────────
-function loadingRow(cols){return`<tr><td colspan="${cols}" class="empty-msg"><span class="ico pulse"></span>Đang tải...</td></tr>`;}
-function emptyRow(cols,ico,msg){return`<tr><td colspan="${cols}" class="empty-msg"><span class="ico">${ico}</span>${msg}</td></tr>`;}// ── Info grid for modals ─────────────────────────────────────────────
+function loadingRow(cols){return`<tr><td colspan="${cols}" class="empty-msg">Đang tải...</td></tr>`;}
+function emptyRow(cols,ico,msg){return`<tr><td colspan="${cols}" class="empty-msg">${ico?`<span class="ico">${ico}</span>`:''}${msg}</td></tr>`;}// ── Info grid for modals ─────────────────────────────────────────────
 function infoGrid(obj){
   return Object.entries(obj).map(([k,v])=>`<div class="info-item"><label>${k}</label><p>${esc(String(v))}</p></div>`).join('');
 }

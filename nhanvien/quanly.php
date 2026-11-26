@@ -66,7 +66,7 @@ async function loadStaff() {
   const d = await post({get_staff:''});
   document.getElementById('staff-count').textContent = `Tổng: ${d?.data?.length||0} nhân viên`;
   document.getElementById('tb-staff').innerHTML = d?.data?.length
-    ? d.data.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.full_name)}</b></td><td><span style="color:#64748b">${esc(r.username)}</span></td><td><span class="role-tag role-${r.role}">${ROLE_LABEL[r.role]||r.role}</span></td><td><span class="badge ${r.status=='1'?'badge-active':'badge-cancelled'}">${r.status=='1'?'Hoạt động':'Khoá'}</span></td><td><small>${r.created_at}</small></td><td><button class="btn btn-info btn-sm" onclick="toggleStaff(${r.id})">${r.status=='1'?' Khoá':' Mở'}</button><button class="btn btn-danger btn-sm" onclick="deleteStaff(${r.id},'${esc(r.full_name)}')"></button></td></tr>`).join('')
+    ? d.data.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.full_name)}</b></td><td><span style="color:#64748b">${esc(r.username)}</span></td><td><span class="role-tag role-${r.role}">${ROLE_LABEL[r.role]||r.role}</span></td><td><span class="badge ${r.status=='1'?'badge-active':'badge-cancelled'}">${r.status=='1'?'Hoạt động':'Khoá'}</span></td><td><small>${r.created_at}</small></td><td><div style="display:inline-flex;gap:6px;align-items:center;"><button class="btn btn-info btn-sm" onclick="toggleStaff(${r.id})">${r.status=='1'?'Khoá':'Mở'}</button><button class="btn btn-danger btn-sm" onclick="deleteStaff(${r.id},'${esc(r.full_name)}')">Xóa</button></div></td></tr>`).join('')
     : emptyRow(7,'','Chưa có nhân viên');
 }
 

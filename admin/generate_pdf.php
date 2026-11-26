@@ -28,8 +28,9 @@ if(isset($_GET['gen_pdf']) && isset($_GET['id'])) {
     $date     = date("d-m-Y", strtotime($data['datentime']));
     $price    = number_format((float)$data['price'], 0, ',', '.');
     $amount   = number_format((float)$data['deposit'], 0, ',', '.');
-    $nights   = (strtotime($data['check_out']) - strtotime($data['check_in'])) / 86400;
-    $total    = number_format((float)$data['price'] * $nights, 0, ',', '.');
+    $nights   = max(1, (int)((strtotime($data['check_out']) - strtotime($data['check_in'])) / 86400));
+    $total_val = !empty($data['total_pay']) ? (float)$data['total_pay'] : ((float)$data['price'] * $nights);
+    $total    = number_format($total_val, 0, ',', '.');
     $room_no  = $data['room_no'] ? $data['room_no'] : 'Chưa xác nhận';
 
     $pdf = new tFPDF();
@@ -41,38 +42,39 @@ if(isset($_GET['gen_pdf']) && isset($_GET['id'])) {
     $pdf->AddPage();
     $pdf->SetMargins(20, 20, 20);
 
-    // ===== TIÊU ĐỀ =====
+    // ===== TIÊU ĐỀ (DawnChill Gold Theme) =====
     $pdf->SetFont('DejaVu', 'B', 20);
-    $pdf->SetTextColor(39, 114, 75);
+    $pdf->SetTextColor(154, 114, 58);
     $pdf->Cell(0, 12, 'DAWNCHILL HOTEL', 0, 1, 'C');
 
     $pdf->SetFont('DejaVu', '', 10);
-    $pdf->SetTextColor(100, 100, 100);
+    $pdf->SetTextColor(115, 96, 72);
     $pdf->Cell(0, 6, 'Phiếu xác nhận đặt phòng', 0, 1, 'C');
     $pdf->Ln(4);
 
-    $pdf->SetDrawColor(39, 114, 75);
-    $pdf->SetLineWidth(0.5);
+    $pdf->SetDrawColor(184, 139, 74);
+    $pdf->SetLineWidth(0.6);
     $pdf->Line(20, $pdf->GetY(), 190, $pdf->GetY());
     $pdf->Ln(6);
 
     // ===== MÃ ĐƠN =====
     $pdf->SetFont('DejaVu', 'B', 12);
-    $pdf->SetTextColor(0, 0, 0);
+    $pdf->SetTextColor(35, 26, 16);
     $pdf->Cell(0, 8, 'Mã đơn: ' . $data['order_id'], 0, 1);
     $pdf->SetFont('DejaVu', '', 10);
+    $pdf->SetTextColor(92, 75, 55);
     $pdf->Cell(0, 6, 'Ngày đặt: ' . $date, 0, 1);
     $pdf->Ln(4);
 
     // ===== THÔNG TIN KHÁCH HÀNG =====
     $pdf->SetFont('DejaVu', 'B', 11);
-    $pdf->SetFillColor(235, 245, 235);
-    $pdf->SetTextColor(39, 114, 75);
+    $pdf->SetFillColor(250, 243, 228);
+    $pdf->SetTextColor(154, 114, 58);
     $pdf->Cell(0, 9, '  THÔNG TIN KHÁCH HÀNG', 0, 1, 'L', true);
     $pdf->Ln(2);
 
     $pdf->SetFont('DejaVu', '', 10);
-    $pdf->SetTextColor(0, 0, 0);
+    $pdf->SetTextColor(35, 26, 16);
 
     $pdf->Cell(50, 7, 'Họ tên:', 0, 0);
     $pdf->Cell(0, 7, $data['user_name'], 0, 1);
@@ -86,13 +88,13 @@ if(isset($_GET['gen_pdf']) && isset($_GET['id'])) {
 
     // ===== THÔNG TIN PHÒNG =====
     $pdf->SetFont('DejaVu', 'B', 11);
-    $pdf->SetFillColor(235, 245, 235);
-    $pdf->SetTextColor(39, 114, 75);
+    $pdf->SetFillColor(250, 243, 228);
+    $pdf->SetTextColor(154, 114, 58);
     $pdf->Cell(0, 9, '  THÔNG TIN PHÒNG', 0, 1, 'L', true);
     $pdf->Ln(2);
 
     $pdf->SetFont('DejaVu', '', 10);
-    $pdf->SetTextColor(0, 0, 0);
+    $pdf->SetTextColor(35, 26, 16);
 
     $pdf->Cell(50, 7, 'Loại phòng:', 0, 0);
     $pdf->Cell(0, 7, $data['room_name'], 0, 1);
@@ -106,13 +108,13 @@ if(isset($_GET['gen_pdf']) && isset($_GET['id'])) {
 
     // ===== THÔNG TIN ĐẶT PHÒNG =====
     $pdf->SetFont('DejaVu', 'B', 11);
-    $pdf->SetFillColor(235, 245, 235);
-    $pdf->SetTextColor(39, 114, 75);
+    $pdf->SetFillColor(250, 243, 228);
+    $pdf->SetTextColor(154, 114, 58);
     $pdf->Cell(0, 9, '  THÔNG TIN ĐẶT PHÒNG', 0, 1, 'L', true);
     $pdf->Ln(2);
 
     $pdf->SetFont('DejaVu', '', 10);
-    $pdf->SetTextColor(0, 0, 0);
+    $pdf->SetTextColor(35, 26, 16);
 
     $pdf->Cell(50, 7, 'Nhận phòng:', 0, 0);
     $pdf->Cell(0, 7, $checkin, 0, 1);
@@ -126,13 +128,13 @@ if(isset($_GET['gen_pdf']) && isset($_GET['id'])) {
 
     // ===== THANH TOÁN =====
     $pdf->SetFont('DejaVu', 'B', 11);
-    $pdf->SetFillColor(235, 245, 235);
-    $pdf->SetTextColor(39, 114, 75);
+    $pdf->SetFillColor(250, 243, 228);
+    $pdf->SetTextColor(154, 114, 58);
     $pdf->Cell(0, 9, '  THANH TOÁN', 0, 1, 'L', true);
     $pdf->Ln(2);
 
     $pdf->SetFont('DejaVu', '', 10);
-    $pdf->SetTextColor(0, 0, 0);
+    $pdf->SetTextColor(35, 26, 16);
 
     $pdf->Cell(50, 7, 'Tiền cọc đã thanh toán:', 0, 0);
     $pdf->SetFont('DejaVu', 'B', 10);
@@ -141,18 +143,18 @@ if(isset($_GET['gen_pdf']) && isset($_GET['id'])) {
     $pdf->SetFont('DejaVu', '', 10);
     $pdf->Cell(50, 7, 'Tổng tiền:', 0, 0);
     $pdf->SetFont('DejaVu', 'B', 10);
-    $pdf->SetTextColor(39, 114, 75);
+    $pdf->SetTextColor(154, 114, 58);
     $pdf->Cell(0, 7, $total . ' VND', 0, 1);
 
     // ===== FOOTER =====
     $pdf->Ln(8);
-    $pdf->SetDrawColor(200, 200, 200);
-    $pdf->SetLineWidth(0.3);
+    $pdf->SetDrawColor(226, 207, 169);
+    $pdf->SetLineWidth(0.4);
     $pdf->Line(20, $pdf->GetY(), 190, $pdf->GetY());
     $pdf->Ln(5);
 
     $pdf->SetFont('DejaVu', '', 9);
-    $pdf->SetTextColor(120, 120, 120);
+    $pdf->SetTextColor(138, 117, 92);
     $pdf->Cell(0, 6, 'Cảm ơn quý khách đã sử dụng dịch vụ của DawnChill Hotel!', 0, 1, 'C');
 
     $pdf->Output('D', 'DatPhong_' . $data['order_id'] . '.pdf');

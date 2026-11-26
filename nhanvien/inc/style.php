@@ -451,8 +451,8 @@ tbody tr:hover { background: var(--surface-2); transition: background .12s; }
 .btn-success:hover  { background: #15803d; }
 .btn-danger   { background: var(--red-light); border: 1px solid #fecaca; color: var(--red); }
 .btn-danger:hover   { background: var(--red); color: #fff; }
-.btn-info     { background: var(--blue-light); border: 1px solid #bfdbfe; color: var(--blue); }
-.btn-info:hover     { background: var(--blue); color: #fff; }
+.btn-info     { background: var(--gold-light); border: 1px solid #e2cfa9; color: var(--gold-dark); }
+.btn-info:hover     { background: var(--gold); border-color: var(--gold); color: #fff; }
 .btn-sm { padding: 5px 10px; font-size: 11.5px; }
 
 /* ══════════════════════════════════════════════
@@ -760,7 +760,8 @@ tbody tr:hover { background: var(--surface-2); transition: background .12s; }
 }
 .toast.toast-success { border-left: 3px solid var(--green); }
 .toast.toast-warning { border-left: 3px solid var(--amber); }
-.toast.toast-info    { border-left: 3px solid var(--blue);  }
+.toast.toast-danger  { border-left: 3px solid var(--red);   }
+.toast.toast-info    { border-left: 3px solid var(--gold);  }
 .toast .t-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
 .toast .t-title { font-size: 13px; font-weight: 700; color: var(--text-1); }
 .toast .t-msg { font-size: 12px; color: var(--text-3); margin-top: 2px; }

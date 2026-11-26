@@ -8,7 +8,7 @@
   // ─── Toast ──────────────────────────────────────────────────────────
   function showToast(msg, type) {
     type = type || 'info';
-    var colors = { success:'#198754', danger:'#dc3545', info:'#0d6efd', warning:'#fd7e14' };
+    var colors = { success:'#198754', danger:'#dc3545', info:'#B88B4A', warning:'#fd7e14' };
     var bg = colors[type] || colors.info;
 
     var old = document.getElementById('rt-toast');

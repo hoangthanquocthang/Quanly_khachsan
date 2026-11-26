@@ -295,7 +295,7 @@
     }
 
     .early-checkout-btn {
-        background: #0891b2;
+        background: #9A723A;
         color: #fff;
         border: none;
         padding: 8px 16px;
@@ -494,7 +494,7 @@
         align-items: center;
         gap: 6px;
         cursor: pointer;
-        color: #1a56b0;
+        color: #9A723A;
         font-weight: 600;
         font-size: 13px;
         padding: 6px 12px;
@@ -613,7 +613,7 @@ while($data = mysqli_fetch_assoc($result))
             <i class="bi bi-clock-history"></i> Lịch sử thay đổi ngày</div>';
         while($ch = mysqli_fetch_assoc($changes_res)){
             $ch_type  = $ch['request_type'] === 'early_checkout' ? 'Check-out sớm' : 'Đổi ngày';
-            $ch_color = $ch['request_type'] === 'early_checkout' ? '#0891b2' : '#B88B4A';
+            $ch_color = $ch['request_type'] === 'early_checkout' ? '#9A723A' : '#B88B4A';
             $ch_ci    = date('d-m-Y', strtotime($ch['new_checkin']));
             $ch_co    = date('d-m-Y', strtotime($ch['new_checkout']));
             $ch_date  = date('d-m-Y H:i', strtotime($ch['datentime']));
@@ -1212,7 +1212,7 @@ bookings;
     <!-- ══════ MODAL CHECK-OUT SỚM ══════ -->
     <div class="review-modal" id="earlyCheckoutModal">
         <div class="review-box" style="width:460px;">
-            <div class="review-head" style="background:linear-gradient(135deg,#0891b2,#0e7490);">
+            <div class="review-head" style="background:linear-gradient(135deg,#B88B4A,#9A723A);">
                 <h5><i class="bi bi-box-arrow-right me-2"></i>Yêu cầu check-out sớm</h5>
                 <button type="button" class="review-close" onclick="closeEarlyCheckoutModal()">×</button>
             </div>
@@ -1229,7 +1229,7 @@ bookings;
                     </div>
                 </div>
                 <div class="review-group">
-                    <label><i class="bi bi-box-arrow-right" style="color:#0891b2;margin-right:5px;"></i>Ngày trả phòng
+                    <label><i class="bi bi-box-arrow-right" style="color:#9A723A;margin-right:5px;"></i>Ngày trả phòng
                         sớm</label>
                     <input type="date" id="ec_early_date"
                         style="width:100%;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-size:14px;font-family:'Be Vietnam Pro', sans-serif;outline:none;background:#fafafa;transition:border-color .25s,box-shadow .25s;">
@@ -1246,7 +1246,7 @@ bookings;
                 <div style="display:flex;justify-content:flex-end;gap:10px;">
                     <button type="button" class="review-submit" style="background:#6b7280;"
                         onclick="closeEarlyCheckoutModal()">Huỷ</button>
-                    <button type="button" class="review-submit" id="ec_submit_btn" style="background:#0891b2;"
+                    <button type="button" class="review-submit" id="ec_submit_btn" style="background:#B88B4A;"
                         onclick="submitEarlyCheckout()">
                         <i class="bi bi-send"></i> Gửi yêu cầu
                     </button>
@@ -1276,7 +1276,7 @@ else if(isset($_GET['deposit_status'])){
         style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;">
         <div style="background:#fff;border-radius:14px;width:460px;max-width:95%;box-shadow:0 10px 40px rgba(0,0,0,.25);overflow:hidden;">
             <div style="background:#dc2626;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;">
-                <h5 style="margin:0;color:#fff;font-size:17px;">&#9888; Xác nhận huỷ đặt phòng</h5>
+                <h5 style="margin:0;color:#fff;font-size:17px;"><i class="bi bi-exclamation-triangle me-2"></i>Xác nhận huỷ đặt phòng</h5>
                 <button onclick="closeCancelModal()" style="background:none;border:none;color:#fff;font-size:24px;cursor:pointer;line-height:1;">×</button>
             </div>
             <div style="padding:20px 24px;">
@@ -1307,7 +1307,7 @@ else if(isset($_GET['deposit_status'])){
             style="background:#fff;border-radius:14px;width:440px;max-width:95%;box-shadow:0 10px 40px rgba(0,0,0,.25);overflow:hidden;">
             <div
                 style="background:#b45309;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;">
-                <h5 style="margin:0;color:#fff;font-size:17px;">&#9888; Xác nhận yêu cầu huỷ phòng</h5>
+                <h5 style="margin:0;color:#fff;font-size:17px;"><i class="bi bi-exclamation-triangle me-2"></i>Xác nhận yêu cầu huỷ phòng</h5>
                 <button onclick="closeCancelCheckinModal()"
                     style="background:none;border:none;color:#fff;font-size:24px;cursor:pointer;line-height:1;">×</button>
             </div>
@@ -1343,7 +1343,7 @@ else if(isset($_GET['deposit_status'])){
         style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;">
         <div style="background:#fff;border-radius:14px;width:480px;max-width:95%;box-shadow:0 10px 40px rgba(0,0,0,.25);overflow:hidden;">
             <div style="background:#b45309;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;">
-                <h5 style="margin:0;color:#fff;font-size:17px;">&#128179; Điền thông tin hoàn tiền cọc</h5>
+                <h5 style="margin:0;color:#fff;font-size:17px;"><i class="bi bi-credit-card me-2"></i>Điền thông tin hoàn tiền cọc</h5>
             </div>
             <div style="padding:20px 24px;">
                 <p style="margin:0 0 16px;font-size:13px;color:#555;">Vui lòng điền thông tin tài khoản ngân hàng để nhận hoàn tiền. Lễ tân sẽ xử lý trong vòng 1–3 ngày làm việc.</p>
