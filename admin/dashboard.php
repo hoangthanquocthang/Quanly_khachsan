@@ -14,6 +14,10 @@
     <?php require('inc/links.php'); ?>
 
     <!-- Dashboard styles moved to admin/css/common.css -->
+    <style>
+      #main-content a { text-decoration: none; }
+      #global_period { width: auto !important; min-width: 170px; }
+    </style>
 
 </head>
 
@@ -29,7 +33,8 @@
     COUNT(CASE WHEN booking_status='cancelled' AND refund=0 THEN 1 END) AS `refund_bookings`
     FROM `booking_order`"));
 
-  $unread_queries = ['count' => 0]; // bảng user_queries chưa có trong DB
+  $unread_queries = mysqli_fetch_assoc(mysqli_query($con,"SELECT COUNT(sr_no) AS `count`
+    FROM `user_queries` WHERE `seen`=0")) ?: ['count' => 0];
 
   $unread_reviews = mysqli_fetch_assoc(mysqli_query($con,"SELECT COUNT(sr_no) AS `count`
     FROM `rating_review` WHERE `seen`=0"));
@@ -46,9 +51,9 @@
         <div class=" row">
             <div class="col-10">
 
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
-                    <h3 style="margin:0;">DASHBOARD</h3>
-                    <select id="global_period" onchange="refresh_all(this.value)">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:1.5rem;">
+                    <h3 style="margin:0;">TỔNG QUAN</h3>
+                    <select id="global_period" onchange="refresh_all(this.value)" style="width:auto; min-width:170px;">
                         <option value="1">Hôm nay</option>
                         <option value="2">Hôm qua</option>
                         <option value="3">7 ngày</option>

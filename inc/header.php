@@ -5,7 +5,7 @@
 
 body {
     margin: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Be Vietnam Pro', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: #faf8f4;
 }
 
@@ -23,10 +23,10 @@ body {
     z-index: 1000;
 }
 
-/* ===== INFO BAR warm bronze: sticky ===== */
+/* ===== INFO BAR warm gold: sticky ===== */
 #top-info-bar {
-    background: #3b2a14;
-    border-bottom: 1px solid rgba(184,139,74,0.35);
+    background: linear-gradient(90deg, #8A642C 0%, #A67B3B 55%, #8A642C 100%);
+    border-bottom: 1px solid rgba(255,248,230,0.35);
     color: #fff;
     width: 100%;
 }
@@ -53,7 +53,7 @@ body {
     align-items: center;
     gap: 5px;
     font-size: 13px;
-    color: rgba(255,255,255,0.65);
+    color: rgba(255,255,255,0.9);
 }
 .top-hotel-address svg { flex-shrink: 0; }
 .top-divider-v {
@@ -1198,7 +1198,7 @@ body {
             <!-- BƯỚC 3: Đặt mật khẩu mới -->
             <div id="forgot-step3" style="display:none;">
                 <div style="background:#faf8f5;border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:14px;margin-bottom:22px;border:1px solid #e8e0d5;">
-                    <img id="forgot-user-pic" src="" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #B88B4A;">
+                    <img id="forgot-user-pic" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Ảnh đại diện" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #B88B4A;">
                     <div>
                         <div id="forgot-user-name" style="font-weight:700;color:#1c1814;font-size:15px;"></div>
                         <div id="forgot-user-email" style="color:#8a7e74;font-size:12px;"></div>

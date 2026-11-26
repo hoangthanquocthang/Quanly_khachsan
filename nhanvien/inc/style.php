@@ -377,7 +377,7 @@ nav { flex: 1; padding: 12px 10px; overflow-y: auto; }
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  overflow-x: auto;
   box-shadow: var(--shadow-sm);
 }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -420,7 +420,7 @@ tbody tr:hover { background: var(--surface-2); transition: background .12s; }
   font-size: 11px;
   font-weight: 700;
 }
-.badge-id        { background: var(--blue-light);   color: var(--blue);   }
+.badge-id        { background: var(--gold-light);   color: var(--gold-dark); }
 .badge-pending   { background: var(--amber-light);  color: var(--amber);  }
 .badge-confirmed { background: var(--blue-light);   color: var(--blue);   }
 .badge-preparing { background: #fff7ed;              color: #ea580c;       }

@@ -41,7 +41,7 @@
     body {
         background: var(--bg);
         color: var(--text);
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
     }
 
     /* ── Page wrapper ── */
@@ -59,7 +59,7 @@
     }
 
     .bookings-header h2 {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         font-size: clamp(24px, 3.5vw, 36px);
         font-weight: 700;
         color: var(--text);
@@ -126,7 +126,7 @@
     }
 
     .booking-card-header h5 {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         font-size: 17px;
         font-weight: 700;
         margin: 0 0 3px;
@@ -234,7 +234,7 @@
         cursor: pointer;
         font-size: 13px;
         font-weight: 600;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         display: inline-flex;
         align-items: center;
         gap: 5px;
@@ -282,7 +282,7 @@
         cursor: pointer;
         font-size: 13px;
         font-weight: 600;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         display: inline-flex;
         align-items: center;
         gap: 5px;
@@ -303,7 +303,7 @@
         cursor: pointer;
         font-size: 13px;
         font-weight: 600;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         display: inline-flex;
         align-items: center;
         gap: 5px;
@@ -351,7 +351,7 @@
 
     .review-head h5 {
         margin: 0;
-        font-family: 'Playfair Display', serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         font-size: 18px;
         font-weight: 700;
     }
@@ -398,7 +398,7 @@
         border-radius: 8px;
         padding: 10px 12px;
         font-size: 14px;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         outline: none;
         box-sizing: border-box;
         background: #fafafa;
@@ -424,7 +424,7 @@
         border-radius: 8px;
         cursor: pointer;
         font-weight: 600;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         transition: background .2s;
     }
 
@@ -513,7 +513,7 @@
         border-radius: 8px;
         cursor: pointer;
         font-weight: 700;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         transition: background .2s, opacity .2s;
     }
 
@@ -1183,14 +1183,14 @@ bookings;
                     <label><i class="bi bi-calendar-check" style="color:var(--gold-main);margin-right:5px;"></i>Ngày nhận
                         phòng mới</label>
                     <input type="date" id="cd_checkin"
-                        style="width:100%;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;background:#fafafa;transition:border-color .25s,box-shadow .25s;">
+                        style="width:100%;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-size:14px;font-family:'Be Vietnam Pro', sans-serif;outline:none;background:#fafafa;transition:border-color .25s,box-shadow .25s;">
                 </div>
                 <div class="review-group">
                     <label><i class="bi bi-calendar-x" style="color:var(--gold-main);margin-right:5px;"></i>Ngày trả
                         phòng mới</label>
                     <input type="date" id="cd_checkout"
                         oninput="previewExtraCharge()"
-                        style="width:100%;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;background:#fafafa;transition:border-color .25s,box-shadow .25s;">
+                        style="width:100%;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-size:14px;font-family:'Be Vietnam Pro', sans-serif;outline:none;background:#fafafa;transition:border-color .25s,box-shadow .25s;">
                 </div>
                 <input type="hidden" id="cd_orig_checkout">
                 <input type="hidden" id="cd_room_price">
@@ -1232,7 +1232,7 @@ bookings;
                     <label><i class="bi bi-box-arrow-right" style="color:#0891b2;margin-right:5px;"></i>Ngày trả phòng
                         sớm</label>
                     <input type="date" id="ec_early_date"
-                        style="width:100%;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;background:#fafafa;transition:border-color .25s,box-shadow .25s;">
+                        style="width:100%;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-size:14px;font-family:'Be Vietnam Pro', sans-serif;outline:none;background:#fafafa;transition:border-color .25s,box-shadow .25s;">
                 </div>
                 <div
                     style="background:#fef3c7;border-radius:8px;padding:10px 14px;font-size:12px;color:#92400e;margin-bottom:14px;display:flex;gap:8px;align-items:flex-start;">

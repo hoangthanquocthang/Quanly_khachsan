@@ -20,10 +20,10 @@
     }
 
     body {
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         background: #faf8f4;
         margin: 0;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
     }
 
     .container {

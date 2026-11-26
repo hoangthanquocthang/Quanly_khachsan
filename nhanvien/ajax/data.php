@@ -455,8 +455,8 @@ if (isset($_POST['get_stats']) && $role === 'manager') {
 // ══════════════════════════════════════════════════════════════════════
 if (isset($_POST['get_chart_stats']) && $role === 'manager') {
     // Đặt phòng
-    $booking_active    = mysqli_fetch_assoc(mysqli_query($con, "SELECT COUNT(*) c FROM booking_order WHERE booking_status='checked_in'"))['c'];
-    $booking_new       = mysqli_fetch_assoc(mysqli_query($con, "SELECT COUNT(*) c FROM booking_order WHERE booking_status='booked'"))['c'];
+    $booking_active    = mysqli_fetch_assoc(mysqli_query($con, "SELECT COUNT(*) c FROM booking_order WHERE booking_status='booked' AND arrival=1"))['c'];
+    $booking_new       = mysqli_fetch_assoc(mysqli_query($con, "SELECT COUNT(*) c FROM booking_order WHERE booking_status='booked' AND (arrival=0 OR arrival IS NULL)"))['c'];
     $booking_cancelled = mysqli_fetch_assoc(mysqli_query($con, "SELECT COUNT(*) c FROM booking_order WHERE booking_status='cancelled' AND MONTH(datentime)=MONTH(NOW()) AND YEAR(datentime)=YEAR(NOW())"))['c'];
     // Ẩm thực
     $food_pending   = mysqli_fetch_assoc(mysqli_query($con, "SELECT COUNT(*) c FROM food_orders WHERE status='pending'"))['c'];

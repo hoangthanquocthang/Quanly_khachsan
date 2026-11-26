@@ -9,21 +9,22 @@
     <?php require('inc/links.php'); ?>
     <title><?php echo $settings_r['site_title'] ?> - Trang chủ</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
     :root {
-        --ink: #1a1208;
+        --ink: #231a10;
         --gold: #B88B4A;
+        --gold-dark: #9A723A;
         --gold-light: #d4aa6a;
         --cream: #faf8f4;
         --white: #ffffff;
-        --border: rgba(184,139,74,0.15);
+        --border: rgba(184,139,74,0.22);
     }
 
     .home-page {
         background-color: var(--cream);
         color: var(--ink);
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
     }
 
     .home-container {
@@ -33,12 +34,12 @@
 
     .section-title {
         text-align: center;
-        margin: 60px 0 30px;
-        font-size: 32px;
-        font-weight: 700;
+        margin: 56px 0 28px;
+        font-size: 28px;
+        font-weight: 800;
         color: var(--ink);
-        font-family: 'Cormorant Garamond', serif;
-        letter-spacing: 1px;
+        font-family: 'Be Vietnam Pro', sans-serif;
+        letter-spacing: -0.3px;
     }
 
     .hero-slider-section {
@@ -74,61 +75,78 @@
     }
 
     .booking-panel {
-        background: linear-gradient(135deg, #3c2a12 0%, #5b401b 100%);
-        padding: 28px 32px;
-        border-radius: 14px;
-        box-shadow: 0 20px 50px rgba(60,42,18,0.22);
-        border: 1px solid rgba(212,170,106,0.35);
+        background: linear-gradient(135deg, #ffffff 0%, #fdf8ef 100%);
+        padding: 26px 30px;
+        border-radius: 16px;
+        box-shadow: 0 16px 42px rgba(138,100,44,0.14);
+        border: 1.5px solid #e6d3b3;
     }
 
     .booking-title {
-        margin: 0 0 22px;
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 3.5px;
+        margin: 0 0 18px;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 1.6px;
         text-transform: uppercase;
-        color: var(--gold);
-        font-family: 'DM Sans', sans-serif;
+        color: var(--gold-dark);
+        font-family: 'Be Vietnam Pro', sans-serif;
     }
 
     .booking-grid {
         display: grid;
-        grid-template-columns: 2fr 2fr 2fr 2fr 1.5fr;
-        gap: 15px;
+        grid-template-columns: 2fr 2fr 1.6fr 1.6fr 1.4fr;
+        gap: 16px;
         align-items: end;
     }
 
     .field-label {
-        display: block;
+        display: flex;
+        align-items: center;
+        gap: 6px;
         margin-bottom: 8px;
-        font-weight: 600;
-        font-size: 10px;
-        letter-spacing: 2.5px;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.6px;
         text-transform: uppercase;
-        color: rgba(255,255,255,0.78);
-        font-family: 'DM Sans', sans-serif;
+        color: #5a4630;
+        font-family: 'Be Vietnam Pro', sans-serif;
     }
     .booking-field select.custom-input {
+        width: 100%;
         height: 60px;
-        border: 1.5px solid rgba(212,170,106,0.5);
+        border: 1.5px solid #e2cfa9;
         border-radius: 10px;
-        padding: 0 16px;
-        font-size: 15px;
-        font-weight: 600;
-        color: #fff;
-        background: rgba(255,255,255,0.12);
+        padding: 0 40px 0 16px;
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--ink);
+        background-color: #faf5eb;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%239A723A' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+        background-size: 13px 13px;
         cursor: pointer;
-        appearance: auto;
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        -moz-appearance: none !important;
+        line-height: 58px;
         box-sizing: border-box;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
+        transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    }
+    .booking-field select.custom-input:hover {
+        border-color: var(--gold);
+        background-color: #fff;
     }
     .booking-field select.custom-input option {
-        background: #3c2a12;
-        color: #fff;
+        background: #ffffff;
+        color: var(--ink);
+        font-weight: 600;
     }
     .booking-field select.custom-input:focus {
         border-color: var(--gold);
-        box-shadow: 0 4px 14px rgba(184,139,74,0.22);
+        background-color: #fff;
+        box-shadow: 0 0 0 3px rgba(184,139,74,0.2);
         outline: none;
     }
     .booking-field .date-card-widget {
@@ -138,40 +156,53 @@
         display: flex;
         align-items: center;
     }
+    .booking-submit .btn-dat-ngay {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Be Vietnam Pro', sans-serif;
+        font-size: 14px !important;
+        font-weight: 700;
+        letter-spacing: 1px;
+        border-radius: 10px !important;
+        padding: 0 16px !important;
+    }
 
 
     /* ===== DATE CARD WIDGET ===== */
     .date-card-widget {
         display: flex;
         align-items: center;
-        gap: 10px;
-        background: rgba(255,255,255,0.07);
-        border: 1.5px solid rgba(184,139,74,0.4);
+        gap: 12px;
+        background: #faf5eb;
+        border: 1.5px solid #e2cfa9;
         border-radius: 10px;
         padding: 10px 16px;
         cursor: pointer;
         min-width: 130px;
-        transition: box-shadow 0.2s, border-color 0.2s;
+        transition: box-shadow 0.2s, border-color 0.2s, background-color 0.2s;
         user-select: none;
     }
     .date-card-widget:hover {
         border-color: var(--gold);
-        box-shadow: 0 4px 16px rgba(184,139,74,0.20);
-        background: rgba(184,139,74,0.08);
+        box-shadow: 0 4px 14px rgba(184,139,74,0.16);
+        background: #ffffff;
     }
     .dcw-day {
-        font-size: 36px;
+        font-size: 28px;
         font-weight: 800;
-        color: var(--gold-light);
+        color: var(--gold-dark);
         line-height: 1;
-        min-width: 44px;
+        min-width: 40px;
         text-align: center;
-        font-family: 'Cormorant Garamond', serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
+        font-variant-numeric: tabular-nums;
     }
     .dcw-divider {
         width: 1.5px;
-        height: 40px;
-        background: rgba(184,139,74,0.35);
+        height: 36px;
+        background: #e2cfa9;
         border-radius: 2px;
         flex-shrink: 0;
     }
@@ -183,16 +214,16 @@
     .dcw-month {
         font-size: 13px;
         font-weight: 700;
-        color: #fff;
+        color: var(--ink);
         text-transform: uppercase;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.4px;
     }
     .dcw-weekday {
         font-size: 11px;
         font-weight: 600;
-        color: rgba(255,255,255,0.45);
+        color: #7c674f;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.4px;
     }
     .date-picker-hidden {
         position: absolute;
@@ -554,14 +585,15 @@
     .btn-outline:hover{ background:#B88B4A; color:#fff; border-color:#B88B4A; }
 
     /* RESPONSIVE */
-    @media(max-width: 1500px) {
-        .floor-sidebar { width: 100%; margin-left: 0; }
-        .floor-content { margin-left: 0; }
-        .floor-layout { flex-direction: column; }
-        .floor-room-grid { grid-template-columns: repeat(3, minmax(220px, 1fr)); }
+    @media(max-width: 1320px) {
+        .floor-room-grid { grid-template-columns: repeat(2, minmax(220px, 1fr)); }
     }
-    @media(max-width: 1200px) { .floor-room-grid { grid-template-columns: repeat(2, minmax(220px, 1fr)); } }
-    @media(max-width: 991px) { .floor-room-grid{ grid-template-columns:repeat(2,minmax(220px,1fr)); } }
+    @media(max-width: 1024px) {
+        .floor-layout { flex-direction: column; }
+        .floor-sidebar { position: static; width: 100%; min-width: 0; max-height: none; margin-left: 0; }
+        .floor-content { margin-left: 0; }
+        .floor-room-grid { grid-template-columns: repeat(2, minmax(220px, 1fr)); }
+    }
     @media(max-width: 575px) {
         .floor-room-grid{ grid-template-columns:1fr; }
         .floor-room-img{ height:220px; }
@@ -680,64 +712,68 @@
 
 
     <!-- WIDGET THỐNG KÊ KHÁCH SẠN REALTIME -->
-    <div class="home-container" style="margin-top: 28px; margin-bottom: 0;">
+    <div class="home-container" style="margin-top: 22px; margin-bottom: 0;">
         <div id="hotel-stats-bar" style="
             display: grid;
             grid-template-columns: repeat(6, 1fr);
             gap: 0;
-            background: linear-gradient(135deg, #3c2a12 0%, #5b401b 100%);
-            border-radius: 14px;
+            background: linear-gradient(135deg, #ffffff 0%, #fdf8ef 100%);
+            border-radius: 16px;
             padding: 20px 0;
-            box-shadow: 0 8px 28px rgba(60,42,18,0.16);
-            border: 1px solid rgba(212,170,106,0.35);
+            box-shadow: 0 8px 24px rgba(138,100,44,0.09);
+            border: 1.5px solid #e6d3b3;
         ">
-            <div style="text-align:center; border-right: 1px solid rgba(255,255,255,0.14); padding: 0 16px;">
-                <div style="font-size:10px; color:rgba(255,255,255,0.75); font-weight:600; text-transform:uppercase; letter-spacing:2px; margin-bottom:8px; font-family:'DM Sans',sans-serif;">
-                    <i class="bi bi-people-fill" style="color:#f0c96b;"></i> Khách đang ở
+            <div style="text-align:center; border-right: 1px solid #ece0c9; padding: 4px 12px;">
+                <div style="font-size:11px; color:#6b553b; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:8px; font-family:'Be Vietnam Pro',sans-serif; display:flex; align-items:center; justify-content:center; gap:5px;">
+                    <i class="bi bi-people-fill" style="color:#B88B4A; font-size:13px;"></i> Khách đang ở
                 </div>
-                <div id="stat-guests" style="font-size:36px; font-weight:700; color:#f0c96b; line-height:1; font-family:'Cormorant Garamond',serif;">—</div>
-                <div style="font-size:11px; color:rgba(255,255,255,0.6); margin-top:6px; letter-spacing:1px; text-transform:uppercase;">người</div>
+                <div id="stat-guests" style="font-size:32px; font-weight:800; color:#9A723A; line-height:1.1; font-family:'Be Vietnam Pro',sans-serif; font-variant-numeric:tabular-nums;">—</div>
+                <div style="font-size:11px; color:#8a755c; margin-top:5px; font-weight:600; letter-spacing:0.5px; text-transform:uppercase;">người</div>
             </div>
-            <div style="text-align:center; border-right: 1px solid rgba(255,255,255,0.14); padding: 0 16px;">
-                <div style="font-size:10px; color:rgba(255,255,255,0.75); font-weight:600; text-transform:uppercase; letter-spacing:2px; margin-bottom:8px; font-family:'DM Sans',sans-serif;">
-                    <i class="bi bi-door-open-fill" style="color:#4ade80;"></i> Phòng trống
+            <div style="text-align:center; border-right: 1px solid #ece0c9; padding: 4px 12px;">
+                <div style="font-size:11px; color:#6b553b; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:8px; font-family:'Be Vietnam Pro',sans-serif; display:flex; align-items:center; justify-content:center; gap:5px;">
+                    <i class="bi bi-door-open-fill" style="color:#15803d; font-size:13px;"></i> Phòng trống
                 </div>
-                <div id="stat-avail" style="font-size:36px; font-weight:700; color:#4ade80; line-height:1; font-family:'Cormorant Garamond',serif;">—</div>
-                <div style="font-size:11px; color:rgba(255,255,255,0.6); margin-top:6px; letter-spacing:1px; text-transform:uppercase;">phòng</div>
+                <div id="stat-avail" style="font-size:32px; font-weight:800; color:#15803d; line-height:1.1; font-family:'Be Vietnam Pro',sans-serif; font-variant-numeric:tabular-nums;">—</div>
+                <div style="font-size:11px; color:#8a755c; margin-top:5px; font-weight:600; letter-spacing:0.5px; text-transform:uppercase;">phòng</div>
             </div>
-            <div style="text-align:center; border-right: 1px solid rgba(255,255,255,0.14); padding: 0 16px;">
-                <div style="font-size:10px; color:rgba(255,255,255,0.75); font-weight:600; text-transform:uppercase; letter-spacing:2px; margin-bottom:8px; font-family:'DM Sans',sans-serif;">
-                    <i class="bi bi-door-closed-fill" style="color:#fca5a5;"></i> Đang có khách
+            <div style="text-align:center; border-right: 1px solid #ece0c9; padding: 4px 12px;">
+                <div style="font-size:11px; color:#6b553b; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:8px; font-family:'Be Vietnam Pro',sans-serif; display:flex; align-items:center; justify-content:center; gap:5px;">
+                    <i class="bi bi-door-closed-fill" style="color:#dc2626; font-size:13px;"></i> Đang có khách
                 </div>
-                <div id="stat-occupied" style="font-size:36px; font-weight:700; color:#fca5a5; line-height:1; font-family:'Cormorant Garamond',serif;">—</div>
-                <div style="font-size:11px; color:rgba(255,255,255,0.6); margin-top:6px; letter-spacing:1px; text-transform:uppercase;">phòng</div>
+                <div id="stat-occupied" style="font-size:32px; font-weight:800; color:#dc2626; line-height:1.1; font-family:'Be Vietnam Pro',sans-serif; font-variant-numeric:tabular-nums;">—</div>
+                <div style="font-size:11px; color:#8a755c; margin-top:5px; font-weight:600; letter-spacing:0.5px; text-transform:uppercase;">phòng</div>
             </div>
-            <div style="text-align:center; border-right: 1px solid rgba(255,255,255,0.14); padding: 0 16px;">
-                <div style="font-size:10px; color:rgba(255,255,255,0.75); font-weight:600; text-transform:uppercase; letter-spacing:2px; margin-bottom:8px; font-family:'DM Sans',sans-serif;">
-                    <i class="bi bi-stars" style="color:#fdba74;"></i> Đang dọn dẹp
+            <div style="text-align:center; border-right: 1px solid #ece0c9; padding: 4px 12px;">
+                <div style="font-size:11px; color:#6b553b; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:8px; font-family:'Be Vietnam Pro',sans-serif; display:flex; align-items:center; justify-content:center; gap:5px;">
+                    <i class="bi bi-stars" style="color:#d97706; font-size:13px;"></i> Đang dọn dẹp
                 </div>
-                <div id="stat-cleaning" style="font-size:36px; font-weight:700; color:#fdba74; line-height:1; font-family:'Cormorant Garamond',serif;">—</div>
-                <div style="font-size:11px; color:rgba(255,255,255,0.6); margin-top:6px; letter-spacing:1px; text-transform:uppercase;">phòng</div>
+                <div id="stat-cleaning" style="font-size:32px; font-weight:800; color:#d97706; line-height:1.1; font-family:'Be Vietnam Pro',sans-serif; font-variant-numeric:tabular-nums;">—</div>
+                <div style="font-size:11px; color:#8a755c; margin-top:5px; font-weight:600; letter-spacing:0.5px; text-transform:uppercase;">phòng</div>
             </div>
-            <div style="text-align:center; border-right: 1px solid rgba(255,255,255,0.14); padding: 0 16px;">
-                <div style="font-size:10px; color:rgba(255,255,255,0.75); font-weight:600; text-transform:uppercase; letter-spacing:2px; margin-bottom:8px; font-family:'DM Sans',sans-serif;">
-                    <i class="bi bi-calendar-check-fill" style="color:#c4b5fd;"></i> Đặt trước
+            <div style="text-align:center; border-right: 1px solid #ece0c9; padding: 4px 12px;">
+                <div style="font-size:11px; color:#6b553b; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:8px; font-family:'Be Vietnam Pro',sans-serif; display:flex; align-items:center; justify-content:center; gap:5px;">
+                    <i class="bi bi-calendar-check-fill" style="color:#7c3aed; font-size:13px;"></i> Đặt trước
                 </div>
-                <div id="stat-reserved" style="font-size:36px; font-weight:700; color:#c4b5fd; line-height:1; font-family:'Cormorant Garamond',serif;">—</div>
-                <div style="font-size:11px; color:rgba(255,255,255,0.6); margin-top:6px; letter-spacing:1px; text-transform:uppercase;">phòng</div>
+                <div id="stat-reserved" style="font-size:32px; font-weight:800; color:#7c3aed; line-height:1.1; font-family:'Be Vietnam Pro',sans-serif; font-variant-numeric:tabular-nums;">—</div>
+                <div style="font-size:11px; color:#8a755c; margin-top:5px; font-weight:600; letter-spacing:0.5px; text-transform:uppercase;">phòng</div>
             </div>
-            <div style="text-align:center; padding: 0 16px;">
-                <div style="font-size:10px; color:rgba(255,255,255,0.75); font-weight:600; text-transform:uppercase; letter-spacing:2px; margin-bottom:8px; font-family:'DM Sans',sans-serif;">
-                    <i class="bi bi-building" style="color:#f0c96b;"></i> Tổng phòng
+            <div style="text-align:center; padding: 4px 12px;">
+                <div style="font-size:11px; color:#6b553b; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:8px; font-family:'Be Vietnam Pro',sans-serif; display:flex; align-items:center; justify-content:center; gap:5px;">
+                    <i class="bi bi-building" style="color:#9A723A; font-size:13px;"></i> Tổng phòng
                 </div>
-                <div id="stat-total" style="font-size:36px; font-weight:700; color:#f0c96b; line-height:1; font-family:'Cormorant Garamond',serif;">—</div>
-                <div style="font-size:11px; color:rgba(255,255,255,0.6); margin-top:6px; letter-spacing:1px; text-transform:uppercase;">phòng</div>
+                <div id="stat-total" style="font-size:32px; font-weight:800; color:#231a10; line-height:1.1; font-family:'Be Vietnam Pro',sans-serif; font-variant-numeric:tabular-nums;">—</div>
+                <div style="font-size:11px; color:#8a755c; margin-top:5px; font-weight:600; letter-spacing:0.5px; text-transform:uppercase;">phòng</div>
             </div>
         </div>
         <style>
+        @media(max-width:900px){
+            #hotel-stats-bar { grid-template-columns: repeat(3,1fr) !important; row-gap: 14px; }
+            #hotel-stats-bar > div { border-right: none !important; }
+        }
         @media(max-width:600px){
-            #hotel-stats-bar { grid-template-columns: repeat(2,1fr); }
-            #hotel-stats-bar > div { border-right:none !important; border-bottom: 1px solid rgba(184,139,74,0.15); padding-bottom:16px; }
+            #hotel-stats-bar { grid-template-columns: repeat(2,1fr) !important; }
+            #hotel-stats-bar > div { border-right:none !important; border-bottom: 1px solid #ece0c9; padding-bottom:14px; }
         }
         </style>
     </div>
@@ -983,7 +1019,7 @@
           $img_path = USERS_IMG_PATH;
 
           if(mysqli_num_rows($review_res)==0){
-            echo '<p style="text-align:center;">Chưa có đánh giá nào!</p>';
+            echo '<div style="width:100%;text-align:center;padding:28px 16px;color:#7a6751;font-size:15px;background:#fff;border:1px solid #ece0c9;border-radius:12px;">Chưa có đánh giá nào! Hãy là người đầu tiên chia sẻ trải nghiệm tại DawnChill.</div>';
           } else {
             while($row = mysqli_fetch_assoc($review_res)) {
               $stars = "";

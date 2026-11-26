@@ -968,7 +968,7 @@ CREATE TABLE `settings` (
 --
 
 INSERT INTO `settings` (`sr_no`, `site_title`, `site_about`, `shutdown`, `deposit_rate`) VALUES
-(1, 'DawnChill', 'DawnChill Hotel — Khách sạn 5 sao tọa lạc tại trung tâm thành phố Quy Nhơn, nơi lý tưởng để bắt đầu mọi hành trình khám phá. Với hơn 95 phòng nghỉ đa dạng từ phòng đơn tiêu chuẩn đến Penthouse hạng sang, chúng tôi cam kết mang đến trải nghiệm lưu trú', 0, 20.00);
+(1, 'DawnChill', 'DawnChill Hotel — Khách sạn 5 sao tại trung tâm thành phố Quy Nhơn với hơn 95 phòng nghỉ sang trọng từ tiêu chuẩn đến Penthouse, mang đến trải nghiệm lưu trú đẳng cấp và ấm áp.', 0, 20.00);
 
 -- --------------------------------------------------------
 

@@ -213,29 +213,29 @@ $contact_r = mysqli_fetch_assoc(mysqli_query($con,$contact_q));
 
 <!-- ================= FOOTER ================= -->
 <!-- ===== FOOTER LUXURY ===== -->
-<div class="footer-wrapper" style="background:#1a1208; margin-top:50px; border-top:none;">
+<div class="footer-wrapper" style="background:linear-gradient(180deg, #faf4e8 0%, #f3e8d2 100%); margin-top:50px; border-top:none; font-family:'Be Vietnam Pro',sans-serif;">
 
     <!-- Divider vàng -->
     <div style="height:3px; background:linear-gradient(90deg, transparent, #B88B4A 30%, #d4aa6a 50%, #B88B4A 70%, transparent);"></div>
 
-    <div class="footer-container" style="max-width:1300px; margin:0 auto; padding:50px 24px 36px; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; flex-wrap:wrap;">
+    <div class="footer-container" style="max-width:1300px; margin:0 auto; padding:48px 24px 36px; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:36px; flex-wrap:wrap;">
 
         <!-- Col 1: Brand -->
         <div>
-            <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:28px; font-weight:700; color:#fff; letter-spacing:1px; margin-bottom:4px;">
+            <div style="font-size:26px; font-weight:800; color:#231a10; letter-spacing:0.3px; margin-bottom:4px;">
                 <span style="color:#B88B4A;">Dawn</span>Chill
             </div>
-            <div style="font-size:11px; letter-spacing:3px; color:#B88B4A; text-transform:uppercase; margin-bottom:18px;">Luxury Hotel</div>
-            <p style="color:rgba(255,255,255,0.6); font-size:14px; line-height:1.9; margin-bottom:22px;">
+            <div style="font-size:11px; letter-spacing:3px; color:#9A723A; text-transform:uppercase; font-weight:700; margin-bottom:16px;">Luxury Hotel</div>
+            <p style="color:#5c4b37; font-size:14px; line-height:1.8; margin-bottom:20px;">
                 <?php echo $settings_r['site_about']; ?>
             </p>
             <!-- Hotline nổi bật -->
-            <div style="display:inline-flex; align-items:center; gap:10px; background:rgba(184,139,74,0.15); border:1px solid rgba(184,139,74,0.3); border-radius:8px; padding:10px 16px;">
+            <div style="display:inline-flex; align-items:center; gap:10px; background:#ffffff; border:1px solid #e2cfa9; border-radius:10px; padding:10px 16px; box-shadow:0 4px 12px rgba(138,100,44,0.08);">
                 <i class="bi bi-telephone-fill" style="color:#B88B4A; font-size:16px;"></i>
                 <div>
-                    <div style="font-size:10px; color:rgba(255,255,255,0.5); letter-spacing:1px; text-transform:uppercase;">Hotline 24/7</div>
-                    <div style="font-size:16px; font-weight:700; color:#d4aa6a; letter-spacing:0.5px;">
-                        <?php echo !empty($contact_r['phone']) ? $contact_r['phone'] : '1800 xxxx'; ?>
+                    <div style="font-size:10px; color:#8a755c; letter-spacing:1px; text-transform:uppercase; font-weight:700;">Hotline 24/7</div>
+                    <div style="font-size:16px; font-weight:800; color:#9A723A; letter-spacing:0.4px;">
+                        <?php echo !empty($contact_r['pn1']) ? '+' . $contact_r['pn1'] : '+84 569 646 163'; ?>
                     </div>
                 </div>
             </div>
@@ -243,7 +243,7 @@ $contact_r = mysqli_fetch_assoc(mysqli_query($con,$contact_q));
 
         <!-- Col 2: Khám phá -->
         <div>
-            <div style="font-size:11px; letter-spacing:2px; color:#B88B4A; text-transform:uppercase; font-weight:600; margin-bottom:20px; padding-bottom:12px; border-bottom:1px solid rgba(184,139,74,0.2);">Khám phá</div>
+            <div style="font-size:12px; letter-spacing:1.4px; color:#9A723A; text-transform:uppercase; font-weight:800; margin-bottom:18px; padding-bottom:10px; border-bottom:1px solid rgba(184,139,74,0.28);">Khám phá</div>
             <?php foreach([
                 ['index.php','Trang chủ'],
                 ['rooms.php','Danh sách phòng'],
@@ -252,9 +252,9 @@ $contact_r = mysqli_fetch_assoc(mysqli_query($con,$contact_q));
                 ['about.php','Về chúng tôi'],
                 ['policy.php','Nội quy'],
             ] as [$href,$label]): ?>
-            <a href="<?php echo $href; ?>" style="display:flex; align-items:center; gap:8px; color:rgba(255,255,255,0.6); text-decoration:none; font-size:14px; margin-bottom:11px; transition:0.2s;"
-               onmouseover="this.style.color='#d4aa6a'; this.style.paddingLeft='4px'"
-               onmouseout="this.style.color='rgba(255,255,255,0.6)'; this.style.paddingLeft='0'">
+            <a href="<?php echo $href; ?>" style="display:flex; align-items:center; gap:8px; color:#4b3c2b; text-decoration:none; font-size:14px; font-weight:500; margin-bottom:11px; transition:0.2s;"
+               onmouseover="this.style.color='#9A723A'; this.style.paddingLeft='4px'"
+               onmouseout="this.style.color='#4b3c2b'; this.style.paddingLeft='0'">
                 <i class="bi bi-chevron-right" style="font-size:10px; color:#B88B4A;"></i> <?php echo $label; ?>
             </a>
             <?php endforeach; ?>
@@ -262,80 +262,80 @@ $contact_r = mysqli_fetch_assoc(mysqli_query($con,$contact_q));
 
         <!-- Col 3: Liên hệ -->
         <div>
-            <div style="font-size:11px; letter-spacing:2px; color:#B88B4A; text-transform:uppercase; font-weight:600; margin-bottom:20px; padding-bottom:12px; border-bottom:1px solid rgba(184,139,74,0.2);">Liên hệ</div>
+            <div style="font-size:12px; letter-spacing:1.4px; color:#9A723A; text-transform:uppercase; font-weight:800; margin-bottom:18px; padding-bottom:10px; border-bottom:1px solid rgba(184,139,74,0.28);">Liên hệ</div>
             <div style="display:flex; gap:10px; margin-bottom:14px;">
                 <i class="bi bi-geo-alt-fill" style="color:#B88B4A; font-size:15px; flex-shrink:0; margin-top:2px;"></i>
-                <span style="color:rgba(255,255,255,0.6); font-size:14px; line-height:1.6;">
+                <span style="color:#4b3c2b; font-size:14px; line-height:1.6;">
                     <?php echo !empty($contact_r['address']) ? $contact_r['address'] : '170 An Dương Vương, Quy Nhơn'; ?>
                 </span>
             </div>
             <div style="display:flex; gap:10px; margin-bottom:14px;">
                 <i class="bi bi-envelope-fill" style="color:#B88B4A; font-size:15px; flex-shrink:0; margin-top:2px;"></i>
-                <span style="color:rgba(255,255,255,0.6); font-size:14px;">
-                    <?php echo !empty($contact_r['email']) ? $contact_r['email'] : 'info@dawnchill.com'; ?>
+                <span style="color:#4b3c2b; font-size:14px;">
+                    <?php echo !empty($contact_r['email']) ? $contact_r['email'] : 'dawnchillhotel@gmail.com'; ?>
                 </span>
             </div>
             <div style="display:flex; gap:10px; margin-bottom:14px;">
                 <i class="bi bi-clock-fill" style="color:#B88B4A; font-size:15px; flex-shrink:0; margin-top:2px;"></i>
-                <span style="color:rgba(255,255,255,0.6); font-size:14px;">Check-in: 15:00 &nbsp;|&nbsp; Check-out: 12:00</span>
+                <span style="color:#4b3c2b; font-size:14px;">Check-in: 15:00 &nbsp;|&nbsp; Check-out: 12:00</span>
             </div>
-            <a href="contact.php" style="display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:8px 18px; border:1px solid rgba(184,139,74,0.5); border-radius:6px; color:#B88B4A; text-decoration:none; font-size:13px; font-weight:600; transition:0.2s;"
-               onmouseover="this.style.background='rgba(184,139,74,0.15)'"
-               onmouseout="this.style.background='transparent'">
+            <a href="contact.php" style="display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:8px 18px; border:1.5px solid #B88B4A; border-radius:8px; color:#9A723A; background:#fff; text-decoration:none; font-size:13px; font-weight:700; transition:0.2s;"
+               onmouseover="this.style.background='#B88B4A'; this.style.color='#fff'"
+               onmouseout="this.style.background='#fff'; this.style.color='#9A723A'">
                 <i class="bi bi-send"></i> Gửi tin nhắn
             </a>
         </div>
 
         <!-- Col 4: Mạng xã hội -->
         <div>
-            <div style="font-size:11px; letter-spacing:2px; color:#B88B4A; text-transform:uppercase; font-weight:600; margin-bottom:20px; padding-bottom:12px; border-bottom:1px solid rgba(184,139,74,0.2);">Kết nối</div>
+            <div style="font-size:12px; letter-spacing:1.4px; color:#9A723A; text-transform:uppercase; font-weight:800; margin-bottom:18px; padding-bottom:10px; border-bottom:1px solid rgba(184,139,74,0.28);">Kết nối</div>
             <div style="display:flex; gap:10px; margin-bottom:20px;">
                 <?php if(!empty($contact_r['fb'])): ?>
                 <a href="<?php echo $contact_r['fb']; ?>" target="_blank"
-                   style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(184,139,74,0.3);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);text-decoration:none;transition:0.2s;"
-                   onmouseover="this.style.background='rgba(184,139,74,0.2)';this.style.color='#d4aa6a';this.style.borderColor='#B88B4A'"
-                   onmouseout="this.style.background='transparent';this.style.color='rgba(255,255,255,0.6)';this.style.borderColor='rgba(184,139,74,0.3)'">
+                   style="width:40px;height:40px;border-radius:50%;border:1px solid #d9c39b;background:#fff;display:flex;align-items:center;justify-content:center;color:#7a5c2e;text-decoration:none;transition:0.2s;"
+                   onmouseover="this.style.background='#B88B4A';this.style.color='#fff';this.style.borderColor='#B88B4A'"
+                   onmouseout="this.style.background='#fff';this.style.color='#7a5c2e';this.style.borderColor='#d9c39b'">
                     <i class="bi bi-facebook" style="font-size:17px;"></i>
                 </a>
                 <?php endif; ?>
                 <?php if(!empty($contact_r['insta'])): ?>
                 <a href="<?php echo $contact_r['insta']; ?>" target="_blank"
-                   style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(184,139,74,0.3);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);text-decoration:none;transition:0.2s;"
-                   onmouseover="this.style.background='rgba(184,139,74,0.2)';this.style.color='#d4aa6a';this.style.borderColor='#B88B4A'"
-                   onmouseout="this.style.background='transparent';this.style.color='rgba(255,255,255,0.6)';this.style.borderColor='rgba(184,139,74,0.3)'">
+                   style="width:40px;height:40px;border-radius:50%;border:1px solid #d9c39b;background:#fff;display:flex;align-items:center;justify-content:center;color:#7a5c2e;text-decoration:none;transition:0.2s;"
+                   onmouseover="this.style.background='#B88B4A';this.style.color='#fff';this.style.borderColor='#B88B4A'"
+                   onmouseout="this.style.background='#fff';this.style.color='#7a5c2e';this.style.borderColor='#d9c39b'">
                     <i class="bi bi-instagram" style="font-size:17px;"></i>
                 </a>
                 <?php endif; ?>
                 <?php if(!empty($contact_r['tw'])): ?>
                 <a href="<?php echo $contact_r['tw']; ?>" target="_blank"
-                   style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(184,139,74,0.3);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);text-decoration:none;transition:0.2s;"
-                   onmouseover="this.style.background='rgba(184,139,74,0.2)';this.style.color='#d4aa6a';this.style.borderColor='#B88B4A'"
-                   onmouseout="this.style.background='transparent';this.style.color='rgba(255,255,255,0.6)';this.style.borderColor='rgba(184,139,74,0.3)'">
+                   style="width:40px;height:40px;border-radius:50%;border:1px solid #d9c39b;background:#fff;display:flex;align-items:center;justify-content:center;color:#7a5c2e;text-decoration:none;transition:0.2s;"
+                   onmouseover="this.style.background='#B88B4A';this.style.color='#fff';this.style.borderColor='#B88B4A'"
+                   onmouseout="this.style.background='#fff';this.style.color='#7a5c2e';this.style.borderColor='#d9c39b'">
                     <i class="bi bi-twitter-x" style="font-size:17px;"></i>
                 </a>
                 <?php endif; ?>
             </div>
             <!-- Rating badge -->
-            <div style="background:rgba(184,139,74,0.1); border:1px solid rgba(184,139,74,0.25); border-radius:10px; padding:14px 16px;">
+            <div style="background:#ffffff; border:1px solid #e2cfa9; border-radius:10px; padding:14px 16px; box-shadow:0 4px 12px rgba(138,100,44,0.06);">
                 <div style="display:flex; gap:3px; margin-bottom:6px;">
                     <?php for($i=0;$i<5;$i++): ?>
                     <i class="bi bi-star-fill" style="color:#B88B4A; font-size:13px;"></i>
                     <?php endfor; ?>
                 </div>
-                <div style="font-size:13px; color:rgba(255,255,255,0.7); line-height:1.5;">Khách sạn 5 sao<br>hàng đầu tại Quy Nhơn</div>
+                <div style="font-size:13px; color:#4b3c2b; font-weight:600; line-height:1.5;">Khách sạn 5 sao<br>hàng đầu tại Quy Nhơn</div>
             </div>
         </div>
 
     </div>
 
     <!-- Bottom bar -->
-    <div style="border-top:1px solid rgba(184,139,74,0.15); padding:18px 24px; display:flex; align-items:center; justify-content:space-between; max-width:1300px; margin:0 auto; flex-wrap:wrap; gap:10px;">
-        <span style="font-size:13px; color:rgba(255,255,255,0.4);">© 2026 <span style="color:#B88B4A;">DawnChill</span> Hotel. All rights reserved.</span>
+    <div style="border-top:1px solid rgba(184,139,74,0.28); padding:18px 24px; display:flex; align-items:center; justify-content:space-between; max-width:1300px; margin:0 auto; flex-wrap:wrap; gap:10px;">
+        <span style="font-size:13px; color:#6b5842;">© 2026 <strong style="color:#9A723A;">DawnChill</strong> Hotel. All rights reserved.</span>
         <div style="display:flex; gap:20px;">
-            <a href="policy.php" style="font-size:12px; color:rgba(255,255,255,0.4); text-decoration:none; transition:0.2s;"
-               onmouseover="this.style.color='#B88B4A'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Chính sách & Nội quy</a>
-            <a href="contact.php" style="font-size:12px; color:rgba(255,255,255,0.4); text-decoration:none; transition:0.2s;"
-               onmouseover="this.style.color='#B88B4A'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Liên hệ</a>
+            <a href="policy.php" style="font-size:13px; color:#6b5842; text-decoration:none; font-weight:500; transition:0.2s;"
+               onmouseover="this.style.color='#9A723A'" onmouseout="this.style.color='#6b5842'">Chính sách & Nội quy</a>
+            <a href="contact.php" style="font-size:13px; color:#6b5842; text-decoration:none; font-weight:500; transition:0.2s;"
+               onmouseover="this.style.color='#9A723A'" onmouseout="this.style.color='#6b5842'">Liên hệ</a>
         </div>
     </div>
 </div>

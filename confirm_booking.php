@@ -30,7 +30,7 @@
   body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Be Vietnam Pro', sans-serif;
   }
 
   /* ── Page wrapper ── */
@@ -43,8 +43,8 @@
   /* ── Header ── */
   .confirm-header { padding: 36px 0 28px; border-bottom: 1px solid var(--border); margin-bottom: 36px; }
   .confirm-title {
-        font-family: 'Cormorant Garamond', serif; letter-spacing:1px;
-      font-family: 'Playfair Display', serif;
+        font-family: 'Be Vietnam Pro', sans-serif; letter-spacing:1px;
+      font-family: 'Be Vietnam Pro', sans-serif;
       font-size: clamp(24px, 3.5vw, 36px);
       font-weight: 700;
       color: var(--text);
@@ -159,7 +159,7 @@
       border-top: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
   }
-  .ri-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; }
+  .ri-name { font-family: 'Be Vietnam Pro', sans-serif; font-size: 20px; font-weight: 700; }
   .ri-price { font-size: 18px; font-weight: 700; color: var(--green); }
   .ri-price span { font-size: 13px; font-weight: 400; color: var(--muted); }
 
@@ -191,7 +191,7 @@
       color: #fff;
   }
   .form-card-header h6 {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Be Vietnam Pro', sans-serif;
       font-size: 20px; font-weight: 600; margin: 0;
   }
   .form-card-header p { font-size: 13px; opacity: .8; margin: 4px 0 0; }
@@ -224,7 +224,7 @@
       border: 1.5px solid var(--border);
       border-radius: 8px;
       font-size: 14px;
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Be Vietnam Pro', sans-serif;
       color: var(--text);
       background: #fafafa;
       outline: none;
@@ -298,7 +298,7 @@
       border: none;
       border-radius: 10px;
       font-size: 16px; font-weight: 600;
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Be Vietnam Pro', sans-serif;
       cursor: pointer;
       transition: all .3s;
       box-shadow: 0 4px 14px rgba(184,139,74,.35);

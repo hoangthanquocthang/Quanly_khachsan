@@ -22,7 +22,7 @@
         --shadow:     0 4px 24px rgba(0,0,0,.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--ink); font-family: 'DM Sans', sans-serif; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Be Vietnam Pro', sans-serif; }
 
     .fo-wrap {
         max-width: 1100px;
@@ -37,7 +37,7 @@
         margin-bottom: 32px;
     }
     .fo-header h2 {
-        font-family: 'Cormorant Garamond', serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         font-size: clamp(24px, 3vw, 34px);
         font-weight: 700;
         color: var(--ink);

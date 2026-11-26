@@ -33,7 +33,7 @@
     body {
         background: var(--bg);
         color: var(--text);
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
     }
 
 
@@ -44,7 +44,7 @@
         margin-bottom: 28px;
     }
     .room-name {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         font-size: clamp(24px, 3.5vw, 38px);
         font-weight: 700;
         color: var(--text);
@@ -155,7 +155,7 @@
     }
     .price-label { font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; opacity: .8; margin-bottom: 4px; }
     .price-value {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         font-size: 32px; font-weight: 700;
         line-height: 1;
     }
@@ -219,7 +219,7 @@
         padding: 15px 20px;
         border-radius: 10px;
         font-size: 16px; font-weight: 600;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         cursor: pointer;
         transition: all .3s ease;
         box-shadow: var(--shadow-btn);
@@ -247,7 +247,7 @@
         height: 1px; background: var(--border);
     }
     .section-label h5 {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         font-size: 22px; font-weight: 700;
         white-space: nowrap;
         color: var(--text);
@@ -305,7 +305,7 @@
         text-align: center;
     }
     .modal-icon { font-size: 40px; color: var(--green); margin-bottom: 12px; }
-    .modal-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+    .modal-title { font-family: 'Be Vietnam Pro', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 10px; }
     .modal-desc { font-size: 15px; color: var(--muted); margin-bottom: 24px; line-height: 1.6; }
     .modal-close { position: absolute; top: 16px; right: 20px; font-size: 22px; cursor: pointer; color: var(--muted); background: none; border: none; line-height: 1; }
     .modal-close:hover { color: var(--text); }
@@ -316,7 +316,7 @@
         color: #fff;
         border: none;
         font-size: 15px; font-weight: 600;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         cursor: pointer;
         transition: background .2s;
     }

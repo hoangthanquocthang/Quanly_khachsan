@@ -109,13 +109,13 @@ const STAFF_ROLE = '<?php echo $_SESSION["staff_role"]; ?>';function checkAndNot
   }
 
   // Bếp trưởng đã kiểm → nhân viên giao
-  if (STAFF_ROLE==='don_phong' && d.food_checked > _prev.food_checked) {
+  if (STAFF_ROLE==='nhan_vien' && d.food_checked > _prev.food_checked) {
     playNotif('food');
     toast('','Có món cần giao!',`Có ${d.food_checked} đơn chờ giao`,'info');
   }
 
-  // Phòng cần dọn → chỉ dọn phòng, lễ tân và quản lý
-  if ((STAFF_ROLE==='don_phong'||STAFF_ROLE==='le_tan'||STAFF_ROLE==='manager') && d.cleaning_pending > _prev.cleaning_pending) {
+  // Phòng cần dọn → chỉ nhân viên dọn phòng, lễ tân và quản lý
+  if ((STAFF_ROLE==='nhan_vien'||STAFF_ROLE==='le_tan'||STAFF_ROLE==='manager') && d.cleaning_pending > _prev.cleaning_pending) {
     playNotif('clean');
     toast('','Phòng cần dọn!',`Có ${d.cleaning_pending} phòng chờ dọn`,'warning');
   }

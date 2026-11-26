@@ -89,12 +89,15 @@ mysqli_query($con, "ALTER TABLE `staff` MODIFY COLUMN `role` enum('manager','le_
 // ── Kiểm tra đăng nhập ─────────────────────────────────────────────────────
 function staffLogin($roles = []) {
     if (session_status() === PHP_SESSION_NONE) session_start();
+    $login_url = defined('STAFF_SITE_URL')
+        ? STAFF_SITE_URL . 'nhanvien/dangnhap.php'
+        : 'dangnhap.php';
     if (!isset($_SESSION['staff_id'])) {
-        header('Location: ' . str_repeat('../', substr_count($_SERVER['PHP_SELF'], '/') - 2) . 'nhanvien/dangnhap.php');
+        header('Location: ' . $login_url);
         exit;
     }
     if (!empty($roles) && !in_array($_SESSION['staff_role'], $roles)) {
-        header('Location: ' . str_repeat('../', substr_count($_SERVER['PHP_SELF'], '/') - 2) . 'nhanvien/dangnhap.php');
+        header('Location: ' . $login_url);
         exit;
     }
 }

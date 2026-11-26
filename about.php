@@ -20,7 +20,7 @@
     }
 
     .about-title {
-        font-family: 'Cormorant Garamond', serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         text-align: center;
         margin: 50px 0 20px;
         padding: 0 16px;

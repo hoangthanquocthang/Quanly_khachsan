@@ -160,7 +160,7 @@
             transition: transform 0.3s;
         }
         .policy-section-body {
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
             padding: 26px 28px;
         }
         .policy-list {

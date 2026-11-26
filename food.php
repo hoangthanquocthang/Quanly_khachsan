@@ -115,7 +115,7 @@
         }
 
         .food-body {
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
             padding: 16px;
             display: flex;
             flex-direction: column;

@@ -95,7 +95,7 @@ if (isset($_POST['admin_counts'])) {
 }
 
 if (isset($_POST['staff_counts'])) {
-    if (!(isset($_SESSION['nv_login']) && $_SESSION['nv_login'] == true)) {
+    if (!(isset($_SESSION['staff_id']) || (isset($_SESSION['nv_login']) && $_SESSION['nv_login'] == true))) {
         echo json_encode(['error' => 'not_staff']); exit;
     }
 
@@ -164,13 +164,13 @@ if (isset($_POST["hotel_stats"])) {
         "SELECT COUNT(*) c
          FROM room_numbers rn
          JOIN rooms r ON r.id = rn.room_id
-         WHERE r.status=1 AND r.removed=0
+         WHERE r.status=1 AND r.removed=0 AND rn.status=1
            AND TRIM(rn.room_no) NOT IN (
                SELECT DISTINCT TRIM(bd.room_no)
                FROM booking_details bd
                JOIN booking_order bo ON bo.booking_id = bd.booking_id
                WHERE bo.booking_status='booked'
-                 AND bo.check_out > CURDATE()
+                 AND (bo.arrival=1 OR bo.check_out > CURDATE())
            )
            AND TRIM(rn.room_no) NOT IN (
                SELECT DISTINCT TRIM(room_no)

@@ -19,12 +19,12 @@
     }
 
     body {
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         background: #faf8f4;
     }
 
     .title {
-        font-family: 'Cormorant Garamond', serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         letter-spacing: 1.5px;
         text-align: center;
         font-size: 26px;

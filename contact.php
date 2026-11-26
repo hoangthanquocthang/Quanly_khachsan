@@ -24,7 +24,7 @@
   }
 
   .contact-title {
-        font-family: 'Cormorant Garamond', serif; letter-spacing:1px;
+        font-family: 'Be Vietnam Pro', sans-serif; letter-spacing:1px;
     text-align: center;
     margin: 50px 0 30px;
     padding: 0 16px;

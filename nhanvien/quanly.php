@@ -12,18 +12,18 @@ staffLogin(['manager']);
 </head>
 <body>
 <?php include('inc/sidebar.php'); ?>
-<div id="main"><?php include('inc/topbar.php'); ?><div id="content"><!-- DASHBOARD --><div class="panel active" id="panel-dashboard"><div class="panel-header"><h3>Tổng quan hệ thống</h3><p id="today-date"></p></div><div class="stats-row"><div class="stat-card stat-green"><div class="label">Doanh thu tháng</div><div class="value" id="stat-revenue" style="font-size:20px">—</div><div class="sub">VND</div></div><div class="stat-card stat-blue"><div class="label">Đặt phòng tháng</div><div class="value" id="stat-bookings">—</div></div><div class="stat-card stat-amber"><div class="label">Khách hàng</div><div class="value" id="stat-users">—</div></div><div class="stat-card stat-purple"><div class="label">Loại phòng</div><div class="value" id="stat-rooms">—</div></div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px">
-  <div style="background:var(--surface,#ffffff);border:1px solid var(--border,#e8eaf0);box-shadow:var(--shadow-sm);border-radius:14px;padding:20px;text-align:center">
+<div id="main"><?php include('inc/topbar.php'); ?><div id="content"><!-- DASHBOARD --><div class="panel active" id="panel-dashboard"><div class="panel-header"><h3>Tổng quan hệ thống</h3><p id="today-date"></p></div><div class="stats-row"><div class="stat-card stat-green"><div class="label">Doanh thu tháng</div><div class="value" id="stat-revenue" style="font-size:20px">—</div><div class="sub">VND</div></div><div class="stat-card stat-blue"><div class="label">Đặt phòng tháng</div><div class="value" id="stat-bookings">—</div></div><div class="stat-card stat-amber"><div class="label">Khách hàng</div><div class="value" id="stat-users">—</div></div><div class="stat-card stat-purple"><div class="label">Loại phòng</div><div class="value" id="stat-rooms">—</div></div></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:24px">
+  <div style="background:var(--surface,#ffffff);border:1px solid var(--border,#e8eaf0);box-shadow:var(--shadow-sm);border-radius:14px;padding:20px;text-align:center;min-width:0">
     <div style="font-size:13px;font-weight:700;color:var(--gold,#b88b4a);margin-bottom:14px;letter-spacing:.5px">ĐẶT PHÒNG</div>
     <canvas id="chart-booking" style="max-height:200px"></canvas>
     <div id="legend-booking" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px;font-size:12px"></div>
   </div>
-  <div style="background:var(--surface,#ffffff);border:1px solid var(--border,#e8eaf0);box-shadow:var(--shadow-sm);border-radius:14px;padding:20px;text-align:center">
+  <div style="background:var(--surface,#ffffff);border:1px solid var(--border,#e8eaf0);box-shadow:var(--shadow-sm);border-radius:14px;padding:20px;text-align:center;min-width:0">
     <div style="font-size:13px;font-weight:700;color:var(--gold,#b88b4a);margin-bottom:14px;letter-spacing:.5px">ẨM THỰC</div>
     <canvas id="chart-food" style="max-height:200px"></canvas>
     <div id="legend-food" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px;font-size:12px"></div>
   </div>
-  <div style="background:var(--surface,#ffffff);border:1px solid var(--border,#e8eaf0);box-shadow:var(--shadow-sm);border-radius:14px;padding:20px;text-align:center">
+  <div style="background:var(--surface,#ffffff);border:1px solid var(--border,#e8eaf0);box-shadow:var(--shadow-sm);border-radius:14px;padding:20px;text-align:center;min-width:0">
     <div style="font-size:13px;font-weight:700;color:var(--gold,#b88b4a);margin-bottom:14px;letter-spacing:.5px">DOANH THU</div>
     <canvas id="chart-revenue" style="max-height:200px"></canvas>
     <div id="legend-revenue" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px;font-size:12px"></div>
@@ -33,7 +33,7 @@ staffLogin(['manager']);
 <!-- CHẤM CÔNG --><div class="panel" id="panel-cham-cong"><div class="panel-header"><h3>Chấm công nhân viên</h3><div style="display:flex;gap:10px;align-items:center;margin-top:8px"><input type="date" id="wl-date" class="form-control" style="width:160px" value=""><button class="btn btn-primary btn-sm" onclick="loadWorklog()">Xem</button></div></div><div class="stats-row" id="wl-summary-row"></div><div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>#</th><th>Nhân viên</th><th>Chức vụ</th><th>Loại công việc</th><th>Mô tả</th><th>Thời gian</th></tr></thead><tbody id="tb-worklog"></tbody></table></div></div>
 <!-- BÁO CÁO NGÀY --><div class="panel" id="panel-bao-cao"><div class="panel-header"><h3>Báo cáo ngày</h3><div style="display:flex;gap:10px;align-items:center;margin-top:8px"><input type="date" id="rpt-date" class="form-control" style="width:160px" value=""><button class="btn btn-primary btn-sm" onclick="loadDailyReport()">Xem</button></div></div><div class="stats-row" id="rpt-summary"></div><div style="display:flex;flex-direction:column;gap:18px;margin-top:16px"><div><h4 style="margin:0 0 8px;font-size:14px;color:var(--gold,#b88a30)">Check-in hôm nay</h4><div class="table-wrap"><table><thead><tr><th>Mã đơn</th><th>Khách</th><th>Phòng</th><th>Số phòng</th><th>Check-out</th><th>Tổng tiền</th><th>NV lễ tân</th></tr></thead><tbody id="rpt-checkins"></tbody></table></div></div><div><h4 style="margin:0 0 8px;font-size:14px;color:var(--gold,#b88a30)">Check-out hôm nay</h4><div class="table-wrap"><table><thead><tr><th>Mã đơn</th><th>Khách</th><th>Phòng</th><th>Số phòng</th><th>Tổng tiền</th><th>NV lễ tân</th></tr></thead><tbody id="rpt-checkouts"></tbody></table></div></div><div><h4 style="margin:0 0 8px;font-size:14px;color:var(--gold,#b88a30)">Đơn ẩm thực</h4><div class="table-wrap"><table><thead><tr><th>Mã đơn</th><th>Khách</th><th>Phòng</th><th>Tổng tiền</th><th>Trạng thái</th><th>NV bếp</th><th>Thời gian</th></tr></thead><tbody id="rpt-food"></tbody></table></div></div><div><h4 style="margin:0 0 8px;font-size:14px;color:var(--gold,#b88a30)">Dọn phòng</h4><div class="table-wrap"><table><thead><tr><th>Phòng</th><th>Loại phòng</th><th>NV dọn</th><th>Trạng thái</th><th>Tạo lúc</th><th>Xong lúc</th></tr></thead><tbody id="rpt-clean"></tbody></table></div></div></div></div></div>
 </div><!-- MODAL THÊM NHÂN VIÊN -->
-<div class="modal-bg" id="modal-add-staff"><div class="modal"><h4>Thêm nhân viên mới</h4><div class="form-row"><div class="form-group"><label>Họ và tên</label><input class="form-control" id="add-name" placeholder="Nguyễn Văn A"></div><div class="form-group"><label>Tên đăng nhập</label><input class="form-control" id="add-user" placeholder="nguyenvana"></div></div><div class="form-row"><div class="form-group"><label>Mật khẩu</label><input class="form-control" id="add-pass" placeholder="Mật khẩu"></div><div class="form-group"><label>Chức vụ</label><select class="form-control" id="add-role"><option value="le_tan">Lễ Tân</option><option value="nhan_vien">NV Dọn Phòng</option><option value="bep_truong">Bếp Trưởng</option><option value="bep_phu">NV Bếp</option><option value="manager">Quản Lý</option></select></div></div><div class="modal-footer"><button class="btn btn-danger" onclick="closeModal('modal-add-staff')">Huỷ</button><button class="btn btn-success" onclick="addStaff()">Thêm</button></div></div>
+<div class="modal-bg" id="modal-add-staff"><div class="modal"><h4>Thêm nhân viên mới</h4><div class="form-row"><div class="form-group"><label>Họ và tên</label><input class="form-control" id="add-name" placeholder="Nguyễn Văn A"></div><div class="form-group"><label>Tên đăng nhập</label><input class="form-control" id="add-user" placeholder="nguyenvana"></div></div><div class="form-row"><div class="form-group"><label>Mật khẩu</label><input class="form-control" id="add-pass" placeholder="Mật khẩu"></div><div class="form-group"><label>Chức vụ</label><select class="form-control" id="add-role"><option value="le_tan">Lễ Tân</option><option value="nhan_vien">NV Dọn Phòng</option><option value="bep_truong">Bếp Trưởng</option><option value="manager">Quản Lý</option></select></div></div><div class="modal-footer"><button class="btn btn-danger" onclick="closeModal('modal-add-staff')">Huỷ</button><button class="btn btn-success" onclick="addStaff()">Thêm</button></div></div>
 </div><div id="toast-area"></div>
 <?php include('inc/script.php'); ?>
 <script>
@@ -246,30 +246,31 @@ const CHART_OPTS = (labels, data, colors) => ({
   }
 });
 
-function makeLegend(elId, labels, colors, data) {
-  document.getElementById(elId).innerHTML = labels.map((l,i) =>
-    `<span style="display:flex;align-items:center;gap:4px">
-      <span style="width:10px;height:10px;border-radius:50%;background:${colors[i]};display:inline-block"></span>
+function makeLegend(elId, labels, colors, data, formatter) {
+  document.getElementById(elId).innerHTML = labels.map((l,i) => {
+    const valText = formatter ? formatter(data[i]) : data[i];
+    return `<span style="display:inline-flex;align-items:center;gap:5px">
+      <span style="width:10px;height:10px;border-radius:50%;background:${colors[i]};display:inline-block;flex-shrink:0"></span>
       <span style="color:#4b5068">${l}</span>
-      <b style="color:#1a1d2e">${data[i]}</b>
-    </span>`
-  ).join('');
+      <b style="color:#1a1d2e">${valText}</b>
+    </span>`;
+  }).join('');
 }
 
 let _charts = {};
-function drawChart(id, labels, data, colors, legendId) {
+function drawChart(id, labels, data, colors, legendId, formatter) {
   const total = data.reduce((a,b)=>a+b,0);
   const canvas = document.getElementById(id);
   if (!canvas) return;
-  if (_charts[id]) { _charts[id].destroy(); }
+  if (_charts[id]) { _charts[id].destroy(); _charts[id] = null; }
   if (total === 0) {
-    canvas.parentElement.querySelector('canvas').style.display = 'none';
-    document.getElementById(legendId).innerHTML = '<span style="color:#475569;font-size:13px">Chưa có dữ liệu</span>';
+    canvas.style.display = 'none';
+    document.getElementById(legendId).innerHTML = '<div style="padding:56px 12px;color:#8b91a8;font-size:13px;font-weight:500;">Chưa có dữ liệu thống kê</div>';
     return;
   }
   canvas.style.display = '';
   _charts[id] = new Chart(canvas, CHART_OPTS(labels, data, colors));
-  makeLegend(legendId, labels, colors, data);
+  makeLegend(legendId, labels, colors, data, formatter);
 }
 
 async function loadCharts() {
@@ -282,7 +283,7 @@ async function loadCharts() {
   if (dc) drawChart('chart-booking',
     ['Đang lưu trú', 'Chờ nhận phòng', 'Đã huỷ'],
     [dc.booking_active||0, dc.booking_new||0, dc.booking_cancelled||0],
-    ['#4ade80','#facc15','#f87171'],
+    ['#16a34a','#d97706','#dc2626'],
     'legend-booking'
   );
 
@@ -290,7 +291,7 @@ async function loadCharts() {
   if (dc) drawChart('chart-food',
     ['Chờ xác nhận','Đang nấu','Chờ giao','Đã giao','Đã huỷ'],
     [dc.food_pending||0, dc.food_preparing||0, dc.food_checked||0, dc.food_delivered||0, dc.food_cancelled||0],
-    ['#facc15','#fb923c','#60a5fa','#4ade80','#f87171'],
+    ['#d97706','#ea580c','#B88B4A','#16a34a','#dc2626'],
     'legend-food'
   );
 
@@ -299,23 +300,23 @@ async function loadCharts() {
     const room   = parseInt(dr.room_rev) || 0;
     const food   = parseInt(dr.food_rev) || 0;
     const period = dr.period || 'Tháng này';
-    // Cập nhật tiêu đề card
     const cardTitle = document.querySelector('#chart-revenue')?.closest('div[style*="border-radius:14px"]')?.querySelector('div:first-child');
     if (cardTitle) cardTitle.textContent = 'DOANH THU (' + period.toUpperCase() + ')';
 
     drawChart('chart-revenue',
-      ['Phòng ' + room.toLocaleString('vi-VN') + '₫', 'Ẩm thực ' + food.toLocaleString('vi-VN') + '₫'],
-      [room || 1, food || 1],   // tránh chart trống khi cả 2 = 0
-      ['#4ade80','#a78bfa'],
-      'legend-revenue'
+      ['Phòng', 'Ẩm thực'],
+      [room, food],
+      ['#16a34a','#B88B4A'],
+      'legend-revenue',
+      v => Number(v).toLocaleString('vi-VN') + '₫'
     );
     const note = document.getElementById('cmp-note');
     if (note) {
       const diff  = room - food;
       const total = room + food;
       if (total === 0) { note.textContent = 'Chưa có dữ liệu doanh thu'; }
-      else if (diff > 0) note.innerHTML = `Phòng cao hơn <b style="color:#4ade80">+${Math.abs(diff).toLocaleString('vi-VN')}₫</b>`;
-      else if (diff < 0) note.innerHTML = `Ẩm thực cao hơn <b style="color:#a78bfa">+${Math.abs(diff).toLocaleString('vi-VN')}₫</b>`;
+      else if (diff > 0) note.innerHTML = `Phòng cao hơn <b style="color:#15803d">+${Math.abs(diff).toLocaleString('vi-VN')}₫</b>`;
+      else if (diff < 0) note.innerHTML = `Ẩm thực cao hơn <b style="color:#9A723A">+${Math.abs(diff).toLocaleString('vi-VN')}₫</b>`;
       else note.textContent = 'Hai nguồn bằng nhau';
     }
   }

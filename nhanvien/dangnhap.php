@@ -11,34 +11,35 @@ if (isset($_SESSION['staff_id'])) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Đăng nhập Nhân Viên - DawnChill</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
   --gold: #B88B4A;
+  --gold-dark: #9A723A;
   --gold-light: #d4a464;
-  --gold-pale: #f5ead6;
-  --ink: #1c1814;
-  --ink-soft: #4a3f35;
-  --ink-muted: #8a7e74;
-  --cream: #faf8f5;
+  --gold-pale: #f7efe0;
+  --ink: #231a10;
+  --ink-soft: #4e3f2f;
+  --ink-muted: #7f6d5a;
+  --cream: #faf7f1;
   --white: #ffffff;
-  --border: #e8e0d5;
+  --border: #e6dac6;
 }
 
 body {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
   background: var(--cream);
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 24px 16px;
   position: relative;
-  overflow: hidden;
+  overflow-y: auto;
 }
 
-/* Subtle grid background */
 body::before {
   content: '';
   position: fixed;
@@ -47,20 +48,18 @@ body::before {
     linear-gradient(90deg, var(--border) 1px, transparent 1px),
     linear-gradient(0deg, var(--border) 1px, transparent 1px);
   background-size: 60px 60px;
-  opacity: 0.3;
+  opacity: 0.25;
   pointer-events: none;
 }
 
-/* Corner ornaments */
 .corner { position: fixed; width: 90px; height: 90px; pointer-events: none; opacity: 0.3; }
-.corner--tl { top: 36px; left: 36px; border-top: 1.5px solid var(--gold); border-left: 1.5px solid var(--gold); }
-.corner--br { bottom: 36px; right: 36px; border-bottom: 1.5px solid var(--gold); border-right: 1.5px solid var(--gold); }
+.corner--tl { top: 28px; left: 28px; border-top: 1.5px solid var(--gold); border-left: 1.5px solid var(--gold); }
+.corner--br { bottom: 28px; right: 28px; border-bottom: 1.5px solid var(--gold); border-right: 1.5px solid var(--gold); }
 
-/* Ambient light blob */
 .ambient {
   position: fixed; top: -180px; left: 50%; transform: translateX(-50%);
   width: 700px; height: 700px;
-  background: radial-gradient(circle, rgba(184,139,74,0.07) 0%, transparent 68%);
+  background: radial-gradient(circle, rgba(184,139,74,0.10) 0%, transparent 68%);
   pointer-events: none;
 }
 
@@ -68,297 +67,229 @@ body::before {
 .wrapper {
   position: relative; z-index: 1;
   display: flex;
-  width: 860px;
+  width: 100%;
+  max-width: 860px;
   min-height: 540px;
-  border-radius: 8px;
+  border-radius: 14px;
   overflow: hidden;
   box-shadow:
-    0 1px 2px rgba(26,22,18,0.04),
-    0 6px 14px rgba(26,22,18,0.07),
-    0 28px 56px rgba(26,22,18,0.11),
+    0 4px 14px rgba(138,100,44,0.08),
+    0 24px 52px rgba(138,100,44,0.14),
     0 0 0 1px var(--border);
-  animation: fadeUp 0.65s cubic-bezier(0.22,1,0.36,1) both;
+  animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) both;
 }
 
 @keyframes fadeUp {
-  from { opacity:0; transform:translateY(26px) scale(0.985); }
+  from { opacity:0; transform:translateY(20px) scale(0.99); }
   to   { opacity:1; transform:translateY(0) scale(1); }
 }
 
-/* ═══════════════════════════
-   LEFT PANEL
-═══════════════════════════ */
+/* ── LEFT PANEL ── */
 .panel-left {
-  width: 340px; flex-shrink: 0;
-  background: linear-gradient(160deg, #4b3518 0%, #7a5828 58%, #a07638 100%);
+  width: 330px; flex-shrink: 0;
+  background: linear-gradient(155deg, #8A642C 0%, #B88B4A 56%, #d4aa6a 100%);
   position: relative;
   display: flex; flex-direction: column;
   justify-content: flex-end;
-  padding: 44px 40px;
+  padding: 40px 36px;
   overflow: hidden;
 }
 
-/* Radial gold glow */
 .panel-left::before {
   content: '';
   position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse at 20% 12%, rgba(184,139,74,0.20) 0%, transparent 52%),
-    radial-gradient(ellipse at 80% 88%, rgba(184,139,74,0.11) 0%, transparent 48%);
+    radial-gradient(ellipse at 20% 15%, rgba(255,255,255,0.22) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(75,50,18,0.25) 0%, transparent 52%);
   pointer-events: none;
 }
 
-/* Slow rotating shimmer */
-.panel-left::after {
-  content: '';
-  position: absolute; top:-50%; left:-50%;
-  width:200%; height:200%;
-  background: conic-gradient(from 0deg at 50% 50%,
-    transparent 0deg, rgba(184,139,74,0.025) 55deg, transparent 110deg);
-  animation: slowspin 24s linear infinite;
-  pointer-events: none;
-}
-@keyframes slowspin { to { transform: rotate(360deg); } }
-
-/* ── Logo in top-left ── */
 .logo-corner {
   position: absolute;
-  top: 28px; left: 32px;
+  top: 28px; left: 30px;
   z-index: 3;
   display: flex; align-items: center; gap: 10px;
 }
 
 .logo-corner img {
-  width: 46px; height: auto;
-  opacity: 0.88;
-  filter: drop-shadow(0 2px 10px rgba(184,139,74,0.4));
-  transition: opacity 0.25s, filter 0.25s;
+  width: 44px; height: auto;
+  background: rgba(255,255,255,0.92);
+  padding: 5px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(58,40,14,0.2);
 }
 
-.logo-corner:hover img {
-  opacity: 1;
-  filter: drop-shadow(0 3px 14px rgba(184,139,74,0.65));
-}
-
-.logo-corner-text {
-  display: flex; flex-direction: column;
-  gap: 1px;
-}
-
+.logo-corner-text { display: flex; flex-direction: column; gap: 2px; }
 .logo-corner-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 15px; font-weight: 600;
-  color: rgba(255,255,255,0.88);
-  line-height: 1;
-  letter-spacing: 0.3px;
+  font-size: 16px; font-weight: 800;
+  color: #ffffff; line-height: 1.1;
 }
-
-.logo-corner-name em { color: var(--gold-light); font-style: italic; }
-
+.logo-corner-name em { color: #fff4d6; font-style: normal; }
 .logo-corner-badge {
-  font-size: 8.5px;
-  letter-spacing: 2.5px;
+  font-size: 9px; letter-spacing: 2px;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.72);
-  font-weight: 400;
+  color: rgba(255,255,255,0.88); font-weight: 600;
 }
 
-/* ── Big ghost monogram ── */
 .monogram {
   position: absolute; top: 50%; left: 50%;
-  transform: translate(-50%, -54%);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 152px; font-weight: 700;
-  color: rgba(184,139,74,0.065);
+  transform: translate(-50%, -52%);
+  font-size: 138px; font-weight: 800;
+  color: rgba(255,255,255,0.12);
   line-height: 1; user-select: none;
   letter-spacing: -6px;
-  animation: breathe 7s ease-in-out infinite;
-}
-@keyframes breathe {
-  0%,100% { opacity:.65; } 50% { opacity:1; }
 }
 
-/* ── Bottom tagline ── */
 .tagline { position: relative; z-index: 1; }
-
 .hotel-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 34px; font-weight: 600;
-  color: var(--white); line-height: 1.05;
-  margin-bottom: 16px; letter-spacing: 0.2px;
+  font-size: 32px; font-weight: 800;
+  color: var(--white); line-height: 1.15;
+  margin-bottom: 14px; letter-spacing: -0.3px;
 }
-.hotel-name em { color: var(--gold-light); font-style: italic; }
+.hotel-name em { color: #fff4d6; font-style: normal; }
 
 .divider-orn {
   display: flex; align-items: center; gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
-.divider-orn .dl {
-  flex: 1; height: 1px;
-  background: linear-gradient(90deg, rgba(184,139,74,0.5), transparent);
-}
-.divider-orn .dl.r {
-  background: linear-gradient(90deg, transparent, rgba(184,139,74,0.5));
-}
+.divider-orn .dl { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.7), transparent); }
+.divider-orn .dl.r { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7)); }
 .divider-orn .diamond {
-  width: 5px; height: 5px;
-  background: var(--gold); opacity: 0.65;
+  width: 6px; height: 6px;
+  background: #fff4d6;
   transform: rotate(45deg); flex-shrink: 0;
 }
 
 .sub-text {
-  font-size: 10px; letter-spacing: 3.5px;
+  font-size: 11px; letter-spacing: 2.5px;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.75); font-weight: 400;
+  color: rgba(255,255,255,0.92); font-weight: 600;
 }
 
 .year-badge {
-  position: absolute; bottom: 44px; right: 40px;
-  font-size: 10px; color: rgba(255,255,255,0.55);
-  letter-spacing: 2px; z-index: 1;
+  position: absolute; bottom: 40px; right: 34px;
+  font-size: 11px; color: rgba(255,255,255,0.8);
+  letter-spacing: 1.5px; font-weight: 600; z-index: 1;
 }
 
-/* ═══════════════════════════
-   RIGHT PANEL
-═══════════════════════════ */
+/* ── RIGHT PANEL ── */
 .panel-right {
   flex: 1; background: var(--white);
-  padding: 48px 48px 44px;
+  padding: 40px 44px 36px;
   display: flex; flex-direction: column;
   justify-content: center;
   position: relative;
 }
 
-/* Gold accent top line */
 .panel-right::before {
   content: '';
-  position: absolute; top: 0; left: 52px; right: 52px;
+  position: absolute; top: 0; left: 48px; right: 48px;
   height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(184,139,74,0.35), transparent);
+  background: linear-gradient(90deg, transparent, rgba(184,139,74,0.45), transparent);
   pointer-events: none;
 }
 
-/* Watermark logo bottom-right */
 .panel-right::after {
   content: '';
-  position: absolute; bottom: -16px; right: -16px;
-  width: 170px; height: 192px;
+  position: absolute; bottom: -14px; right: -14px;
+  width: 150px; height: 170px;
   background: url("../images/dawnchill-logo.png") center/contain no-repeat;
-  opacity: 0.025; pointer-events: none; z-index: 0;
+  opacity: 0.04; pointer-events: none; z-index: 0;
 }
 
 .panel-right > * { position: relative; z-index: 1; }
 
-/* Form header */
-.form-header { margin-bottom: 28px; }
-
+.form-header { margin-bottom: 22px; }
 .header-eyebrow {
-  display: inline-flex; align-items: center; gap: 9px;
-  font-size: 10px; letter-spacing: 3px;
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--gold); font-weight: 600; margin-bottom: 10px;
+  color: var(--gold-dark); font-weight: 700; margin-bottom: 8px;
 }
 .header-eyebrow::before,
 .header-eyebrow::after {
   content: ''; display: inline-block;
-  width: 18px; height: 1px;
-  background: var(--gold); opacity: 0.45;
+  width: 16px; height: 1.5px;
+  background: var(--gold); opacity: 0.6;
 }
-
 .form-header h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 38px; font-weight: 600;
-  color: var(--ink); line-height: 1; letter-spacing: -0.5px;
+  font-size: 28px; font-weight: 800;
+  color: var(--ink); line-height: 1.2; letter-spacing: -0.4px;
 }
-
 .form-header .welcome {
-  margin-top: 7px; font-size: 12px;
-  color: var(--ink-muted); font-weight: 300;
-  letter-spacing: 0.15px; line-height: 1.55;
+  margin-top: 6px; font-size: 13px;
+  color: var(--ink-muted); font-weight: 400; line-height: 1.5;
 }
 
 /* Role chips */
-.role-section { margin-bottom: 24px; }
-
+.role-section { margin-bottom: 20px; }
 .role-section-label {
-  font-size: 10px; letter-spacing: 2px;
+  font-size: 11px; letter-spacing: 1px;
   text-transform: uppercase;
-  color: var(--ink-muted); font-weight: 500; margin-bottom: 10px;
+  color: var(--ink-muted); font-weight: 700; margin-bottom: 8px;
 }
-
-.role-grid {
-  display: flex; flex-wrap: wrap; gap: 7px;
-}
-
+.role-grid { display: flex; flex-wrap: wrap; gap: 8px; }
 .role-chip {
-  padding: 7px 15px; border-radius: 3px;
-  font-size: 12px; font-weight: 500;
+  padding: 7px 14px; border-radius: 8px;
+  font-size: 12.5px; font-weight: 600;
   cursor: pointer; user-select: none;
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   color: var(--ink-soft); background: var(--cream);
-  transition: all 0.17s ease; letter-spacing: 0.3px;
+  transition: all 0.17s ease;
 }
-
 .role-chip:hover {
-  border-color: var(--gold); color: var(--gold);
+  border-color: var(--gold); color: var(--gold-dark);
   background: var(--gold-pale); transform: translateY(-1px);
-  box-shadow: 0 3px 8px rgba(184,139,74,0.12);
 }
-
 .role-chip.active {
   border-color: var(--gold); background: var(--gold);
   color: var(--white);
   box-shadow: 0 4px 12px rgba(184,139,74,0.28);
-  transform: translateY(-1px);
 }
 
 /* Inputs */
-.form-group { margin-bottom: 16px; position: relative; }
-
+.form-group { margin-bottom: 15px; position: relative; }
 .form-group label {
-  display: block; font-size: 10px;
-  letter-spacing: 1.8px; text-transform: uppercase;
-  color: var(--ink-muted); font-weight: 500;
-  margin-bottom: 7px; transition: color 0.17s;
+  display: block; font-size: 11.5px;
+  letter-spacing: 0.6px; text-transform: uppercase;
+  color: var(--ink-soft); font-weight: 700;
+  margin-bottom: 6px; transition: color 0.17s;
 }
-.form-group:focus-within label { color: var(--gold); }
-
+.form-group:focus-within label { color: var(--gold-dark); }
 .input-wrap { position: relative; }
 
 .form-group input {
-  width: 100%; padding: 12px 16px; padding-right: 44px;
-  background: var(--cream); border: 1px solid var(--border);
-  border-radius: 3px; color: var(--ink); font-size: 14px;
-  font-family: 'DM Sans', sans-serif; outline: none;
+  width: 100%; padding: 12px 14px; padding-right: 44px;
+  background: var(--cream); border: 1.5px solid var(--border);
+  border-radius: 8px; color: var(--ink); font-size: 14px;
+  font-family: inherit; outline: none;
   transition: border-color 0.17s, box-shadow 0.17s, background 0.17s;
 }
-.form-group input::placeholder { color: #c8c0b8; font-weight: 300; }
+.form-group input::placeholder { color: #b5a695; font-weight: 400; }
 .form-group input:focus {
   border-color: var(--gold); background: var(--white);
-  box-shadow: 0 0 0 3px rgba(184,139,74,0.1);
+  box-shadow: 0 0 0 3px rgba(184,139,74,0.16);
 }
 
-/* Password toggle */
 .toggle-pass {
   position: absolute; right: 12px; top: 50%;
   transform: translateY(-50%); background: none; border: none;
   cursor: pointer; padding: 4px; color: var(--ink-muted);
   display: flex; align-items: center; transition: color 0.15s; line-height: 1;
 }
-.toggle-pass:hover { color: var(--gold); }
+.toggle-pass:hover { color: var(--gold-dark); }
 .toggle-pass svg {
-  width: 16px; height: 16px; fill: none;
-  stroke: currentColor; stroke-width: 1.5;
+  width: 17px; height: 17px; fill: none;
+  stroke: currentColor; stroke-width: 1.6;
   stroke-linecap: round; stroke-linejoin: round;
 }
 
-/* Error */
 .error-msg {
   display: none; align-items: center; gap: 8px;
   background: #fef2f2; border: 1px solid #fecaca;
-  color: #b91c1c; border-radius: 3px;
-  padding: 9px 14px; font-size: 12.5px; margin-bottom: 14px;
-  animation: slideDown 0.2s ease;
+  color: #b91c1c; border-radius: 8px;
+  padding: 10px 14px; font-size: 13px; font-weight: 500;
+  margin-bottom: 14px; animation: slideDown 0.2s ease;
 }
 .error-msg.show { display: flex; }
 
@@ -377,23 +308,19 @@ body::before {
 
 /* Button */
 .btn-login {
-  width: 100%; padding: 13px; margin-top: 8px;
-  background: var(--ink); border: none; border-radius: 3px;
-  color: var(--white); font-size: 11.5px;
-  font-family: 'DM Sans', sans-serif; font-weight: 600;
-  letter-spacing: 2.8px; text-transform: uppercase;
-  cursor: pointer; transition: all 0.22s ease;
+  width: 100%; padding: 13px; margin-top: 6px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  border: none; border-radius: 8px;
+  color: var(--white); font-size: 13px;
+  font-family: inherit; font-weight: 700;
+  letter-spacing: 1.4px; text-transform: uppercase;
+  cursor: pointer; transition: all 0.2s ease;
   position: relative; overflow: hidden;
+  box-shadow: 0 4px 14px rgba(184,139,74,0.32);
 }
-
-.btn-login::before {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
-  opacity: 0; transition: opacity 0.22s;
-}
-.btn-login:hover::before { opacity: 1; }
 .btn-login:hover {
-  box-shadow: 0 6px 22px rgba(184,139,74,0.3);
+  background: linear-gradient(135deg, #c49654 0%, #8a642c 100%);
+  box-shadow: 0 6px 20px rgba(184,139,74,0.42);
   transform: translateY(-1px);
 }
 .btn-login:active { transform: translateY(0); }
@@ -406,32 +333,52 @@ body::before {
 
 .ripple {
   position: absolute; border-radius: 50%;
-  background: rgba(255,255,255,0.22);
+  background: rgba(255,255,255,0.28);
   transform: scale(0); animation: rippleAnim 0.5s linear; pointer-events: none;
 }
 @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
 
 .spinner {
   display: none; width: 14px; height: 14px;
-  border: 2px solid rgba(255,255,255,0.3);
+  border: 2px solid rgba(255,255,255,0.35);
   border-top-color: #fff; border-radius: 50%;
   animation: spin 0.7s linear infinite; position: relative; z-index: 1;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 .btn-login.loading .spinner { display: block; }
-.btn-login.loading .btn-text { opacity: 0.72; }
+.btn-login.loading .btn-text { opacity: 0.8; }
 
-/* Hint */
 .hint {
   margin-top: 16px; padding: 11px 14px;
   background: var(--cream);
-  border-left: 2px solid var(--gold);
-  border-radius: 0 3px 3px 0;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
   display: flex; gap: 10px; align-items: flex-start;
 }
-.hint svg { flex-shrink:0; width:14px; height:14px; color:var(--gold); margin-top:1px; }
-.hint p { font-size: 11px; color: var(--ink-muted); line-height: 1.95; }
-.hint b { color: var(--ink-soft); font-weight: 600; }
+.hint svg { flex-shrink:0; width:15px; height:15px; color:var(--gold-dark); margin-top:2px; }
+.hint p { font-size: 12px; color: var(--ink-muted); line-height: 1.75; }
+.hint b { color: var(--ink); font-weight: 700; }
+
+.back-home {
+  margin-top: 14px;
+  text-align: center;
+}
+.back-home a {
+  font-size: 12.5px;
+  color: var(--gold-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+.back-home a:hover { text-decoration: underline; }
+
+@media (max-width: 820px) {
+  .wrapper { flex-direction: column; min-height: auto; max-width: 460px; }
+  .panel-left { width: 100%; padding: 28px 24px 24px; min-height: 165px; }
+  .monogram, .year-badge { display: none; }
+  .logo-corner { position: static; margin-bottom: 14px; }
+  .hotel-name { font-size: 24px; margin-bottom: 8px; }
+  .panel-right { padding: 28px 24px; }
+}
 </style>
 </head>
 <body>
@@ -443,8 +390,6 @@ body::before {
 
   <!-- ═══ LEFT PANEL ═══ -->
   <div class="panel-left">
-
-    <!-- Logo: góc trái phía trên -->
     <div class="logo-corner">
       <img src="../images/dawnchill-logo.png" alt="DawnChill Hotel">
       <div class="logo-corner-text">
@@ -462,7 +407,7 @@ body::before {
         <div class="diamond"></div>
         <div class="dl r"></div>
       </div>
-      <div class="sub-text">Staff Portal</div>
+      <div class="sub-text">Cổng nhân viên</div>
     </div>
 
     <div class="year-badge">Est. 2024</div>
@@ -473,77 +418,87 @@ body::before {
     <div class="form-header">
       <div class="header-eyebrow">Nhân viên</div>
       <h2>Đăng nhập</h2>
-      <p class="welcome">Chào mừng trở lại — vui lòng chọn vị trí và đăng nhập</p>
+      <p class="welcome">Chọn nhanh vị trí hoặc nhập tài khoản nhân viên để tiếp tục</p>
     </div>
 
     <div class="role-section">
-      <div class="role-section-label">Vị trí</div>
+      <div class="role-section-label">Chọn nhanh vị trí</div>
       <div class="role-grid">
-        <div class="role-chip">Quản lý</div>
-        <div class="role-chip">Lễ tân</div>
-        <div class="role-chip">Nhân viên</div>
-        <div class="role-chip">Bếp trưởng</div>
+        <button type="button" class="role-chip" data-user="quanly">Quản lý</button>
+        <button type="button" class="role-chip" data-user="letan01">Lễ tân</button>
+        <button type="button" class="role-chip" data-user="nhanvien01">Nhân viên</button>
+        <button type="button" class="role-chip" data-user="beptruong">Bếp trưởng</button>
       </div>
     </div>
 
     <div class="error-msg" id="err-msg">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       <span id="err-text">Tên đăng nhập hoặc mật khẩu không đúng</span>
     </div>
 
-    <div class="form-group">
-      <label>Tên đăng nhập</label>
-      <div class="input-wrap">
-        <input type="text" id="inp-user" placeholder="Nhập tên đăng nhập..." autocomplete="username">
+    <form id="staff-login-form" onsubmit="doLogin(event)" novalidate>
+      <div class="form-group">
+        <label for="inp-user">Tên đăng nhập</label>
+        <div class="input-wrap">
+          <input type="text" id="inp-user" placeholder="Nhập tên đăng nhập..." autocomplete="username" oninput="syncRoleChip()">
+        </div>
       </div>
-    </div>
 
-    <div class="form-group">
-      <label>Mật khẩu</label>
-      <div class="input-wrap">
-        <input type="password" id="inp-pass" placeholder="Nhập mật khẩu..."
-          autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin(event)">
-        <button class="toggle-pass" type="button" onclick="togglePass()" aria-label="Hiện/ẩn mật khẩu">
-          <svg id="eye-icon" viewBox="0 0 24 24">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-            <circle cx="12" cy="12" r="3"/>
-          </svg>
-        </button>
+      <div class="form-group">
+        <label for="inp-pass">Mật khẩu</label>
+        <div class="input-wrap">
+          <input type="password" id="inp-pass" placeholder="Nhập mật khẩu..." autocomplete="current-password">
+          <button class="toggle-pass" type="button" onclick="togglePass()" aria-label="Hiện/ẩn mật khẩu">
+            <svg id="eye-icon" viewBox="0 0 24 24">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
       </div>
-    </div>
 
-    <button class="btn-login" id="btn-login" onclick="doLogin(event)">
-      <span>
-        <div class="spinner" id="spinner"></div>
-        <span class="btn-text">Đăng nhập</span>
-      </span>
-    </button>
+      <button type="submit" class="btn-login" id="btn-login">
+        <span>
+          <div class="spinner" id="spinner"></div>
+          <span class="btn-text">Đăng nhập</span>
+        </span>
+      </button>
+    </form>
 
     <div class="hint">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
       </svg>
-      <p><b>Tài khoản mặc định:</b><br>
-         quanly / letan01 / nhanvien01 / beptruong<br>
+      <p><b>Tài khoản mặc định:</b> quanly / letan01 / nhanvien01 / beptruong<br>
          Mật khẩu: <b>123456</b></p>
+    </div>
+
+    <div class="back-home">
+      <a href="../index.php">← Quay lại trang chủ khách sạn</a>
     </div>
   </div>
 
 </div>
 
 <script>
-document.querySelectorAll('.role-chip').forEach(chip => {
+const chips = document.querySelectorAll('.role-chip');
+chips.forEach(chip => {
   chip.addEventListener('click', () => {
-    document.querySelectorAll('.role-chip').forEach(c => c.classList.remove('active'));
+    chips.forEach(c => c.classList.remove('active'));
     chip.classList.add('active');
-    const map = {
-      'Quản lý':'quanly','Lễ tân':'letan01',
-      'Nhân viên':'nhanvien01','Bếp trưởng':'beptruong'
-    };
-    document.getElementById('inp-user').value = map[chip.textContent.trim()] || '';
+    document.getElementById('inp-user').value = chip.dataset.user || '';
+    document.getElementById('err-msg').classList.remove('show');
     document.getElementById('inp-pass').focus();
   });
 });
+
+function syncRoleChip() {
+  const val = document.getElementById('inp-user').value.trim().toLowerCase();
+  chips.forEach(c => {
+    const key = (c.dataset.user || '').replace(/\d+$/, '');
+    c.classList.toggle('active', val.length > 0 && val.startsWith(key));
+  });
+}
 
 let passVisible = false;
 function togglePass() {
@@ -557,6 +512,7 @@ function togglePass() {
 }
 
 function addRipple(btn, e) {
+  if (!e || typeof e.clientX !== 'number' || (e.clientX === 0 && e.clientY === 0)) return;
   const r = btn.getBoundingClientRect();
   const size = Math.max(r.width, r.height);
   const x = e.clientX - r.left - size/2;
@@ -569,21 +525,34 @@ function addRipple(btn, e) {
 }
 
 async function doLogin(e) {
+  if (e) e.preventDefault();
   const username = document.getElementById('inp-user').value.trim();
   const password = document.getElementById('inp-pass').value.trim();
-  if (!username || !password) { shakeForm(); return; }
+  if (!username || !password) {
+    showErr('Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu');
+    return;
+  }
   const btn = document.getElementById('btn-login');
-  if (e) addRipple(btn, e);
+  addRipple(btn, e);
   btn.classList.add('loading');
   document.getElementById('spinner').style.display = 'block';
   const fd = new FormData();
-  fd.append('login',''); fd.append('username',username); fd.append('password',password);
+  fd.append('login','1');
+  fd.append('username',username);
+  fd.append('password',password);
   try {
     const res = await fetch('ajax/auth.php',{method:'POST',body:fd}).then(r=>r.text());
-    if (res.trim()==='success') window.location.href='trangchu.php';
-    else if (res.trim()==='inactive') showErr('Tài khoản đã bị vô hiệu hoá');
-    else showErr('Tên đăng nhập hoặc mật khẩu không đúng');
-  } catch { showErr('Không thể kết nối máy chủ'); }
+    if (res.trim()==='success') {
+      window.location.href='trangchu.php';
+      return;
+    } else if (res.trim()==='inactive') {
+      showErr('Tài khoản đã bị vô hiệu hóa');
+    } else {
+      showErr('Tên đăng nhập hoặc mật khẩu không đúng');
+    }
+  } catch {
+    showErr('Không thể kết nối máy chủ');
+  }
   btn.classList.remove('loading');
   document.getElementById('spinner').style.display = 'none';
 }
@@ -594,11 +563,14 @@ function shakeForm() {
   setTimeout(() => w.classList.remove('shake'), 500);
 }
 
+let errTimer = null;
 function showErr(msg) {
   const el = document.getElementById('err-msg');
   document.getElementById('err-text').textContent = msg;
-  el.classList.add('show'); shakeForm();
-  setTimeout(() => el.classList.remove('show'), 4200);
+  el.classList.add('show');
+  shakeForm();
+  if (errTimer) clearTimeout(errTimer);
+  errTimer = setTimeout(() => el.classList.remove('show'), 4500);
 }
 </script>
 </body>

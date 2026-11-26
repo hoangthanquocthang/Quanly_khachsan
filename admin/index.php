@@ -19,7 +19,7 @@
     <?php require('inc/links.php'); ?>
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
 
     <style>
@@ -44,14 +44,15 @@
     }
 
     body {
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
         background: var(--cream);
         min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
+        padding: 24px 16px;
         position: relative;
-        overflow: hidden;
+        overflow-y: auto;
     }
 
     body::before {
@@ -132,7 +133,7 @@
     .panel-left {
         width: 320px;
         flex-shrink: 0;
-        background: linear-gradient(160deg, #4b3518 0%, #7a5828 58%, #a07638 100%);
+        background: linear-gradient(155deg, #8A642C 0%, #B88B4A 56%, #d4aa6a 100%);
         position: relative;
         display: flex;
         flex-direction: column;
@@ -187,7 +188,7 @@
     }
 
     .logo-corner-name {
-        font-family: 'Cormorant Garamond', serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         font-size: 15px;
         font-weight: 600;
         color: rgba(255, 255, 255, 0.88);
@@ -213,7 +214,7 @@
         top: 50%;
         left: 50%;
         transform: translate(-50%, -54%);
-        font-family: 'Cormorant Garamond', serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         font-size: 140px;
         font-weight: 700;
         color: rgba(184, 139, 74, 0.065);
@@ -241,7 +242,7 @@
     }
 
     .hotel-name {
-        font-family: 'Cormorant Garamond', serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         font-size: 32px;
         font-weight: 600;
         color: var(--white);
@@ -370,7 +371,7 @@
     }
 
     .form-header h2 {
-        font-family: 'Cormorant Garamond', serif;
+        font-family: 'Be Vietnam Pro', sans-serif;
         font-size: 38px;
         font-weight: 600;
         color: var(--ink);
@@ -443,19 +444,20 @@
         width: 100%;
         padding: 13px;
         margin-top: 8px;
-        background: var(--ink) !important;
+        background: linear-gradient(135deg, var(--gold) 0%, #9A723A 100%) !important;
         border: none !important;
-        border-radius: 3px !important;
+        border-radius: 8px !important;
         color: var(--white) !important;
-        font-size: 11.5px !important;
-        font-family: 'DM Sans', sans-serif !important;
-        font-weight: 600 !important;
-        letter-spacing: 2.8px !important;
+        font-size: 13px !important;
+        font-family: 'Be Vietnam Pro', sans-serif !important;
+        font-weight: 700 !important;
+        letter-spacing: 1.4px !important;
         text-transform: uppercase !important;
         cursor: pointer !important;
         transition: all 0.22s ease !important;
         position: relative !important;
         overflow: hidden !important;
+        box-shadow: 0 4px 14px rgba(184, 139, 74, 0.32) !important;
     }
 
     .btn-login::before {
