@@ -11,7 +11,7 @@ ob_end_clean();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quản lý Ẩm thực</title>
+    <title>DawnChill Admin - Quản lý Ẩm thực</title>
     <?php require('inc/links.php'); ?>
     <style>
         .food-wrap {

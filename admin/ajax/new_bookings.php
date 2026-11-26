@@ -71,7 +71,7 @@
           <td>
             <b>$data[user_name]</b><br>
             <small>$data[phonenum]</small><br>
-            <small style='color:#007bff;'>$data[order_id]</small>
+            <small style='color:#B88B4A;'>$data[order_id]</small>
             $deposit_badge
           </td>
           <td>$data[room_name]</td>
@@ -80,7 +80,7 @@
           <td>$price_text VND</td>
           <td>$date</td>
           <td>
-            <button type='button' onclick='confirm_room($data[booking_id])' style='background:#1d4ed8;color:#fff;border:none;padding:5px 12px;border-radius:6px;cursor:pointer;margin-bottom:4px;font-size:13px;'>
+            <button type='button' onclick='confirm_room($data[booking_id])' style='background:#9A723A;color:#fff;border:none;padding:5px 12px;border-radius:6px;cursor:pointer;margin-bottom:4px;font-size:13px;'>
               Xác nhận
             </button>
             <button type='button' onclick='cancel_booking($data[booking_id])' style='background:#dc2626;color:#fff;border:none;padding:5px 12px;border-radius:6px;cursor:pointer;font-size:13px;'>

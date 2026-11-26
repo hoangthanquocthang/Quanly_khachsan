@@ -8,7 +8,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trang quản lý - Hạng thành viên & Điểm</title>
+  <title>DawnChill Admin - Hạng thành viên & Điểm</title>
   <?php require('inc/links.php'); ?>
   <style>
     body { background:#f8f9fa; font-family:Arial,sans-serif; margin:0; }

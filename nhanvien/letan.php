@@ -227,7 +227,7 @@ async function loadDepositProofs() {
       <td>${r.check_in}<br><small style="color:#f87171">→ ${r.check_out}</small></td>
       <td><b style="color:#4ade80">${r.deposit} VND</b></td>
       <td>${r.has_proof
-              ? `<button class="btn btn-sm" style="background:#1d4ed8;color:#fff;border-radius:6px;padding:4px 10px;border:none;cursor:pointer" onclick="viewDepositProof('${esc(r.deposit_proof)}','${esc(r.user_name)}','${r.deposit}')">Xem ảnh</button>`
+              ? `<button class="btn btn-sm" style="background:#B88B4A;color:#fff;border-radius:6px;padding:4px 10px;border:none;cursor:pointer" onclick="viewDepositProof('${esc(r.deposit_proof)}','${esc(r.user_name)}','${r.deposit}')">Xem ảnh</button>`
               : `<span style="color:#f59e0b;font-size:12px">Không có ảnh<br>(kiểm tra lịch sử ngân hàng)</span>`}</td>
       <td>
         <button class="btn btn-success btn-sm" onclick="approveDeposit(${r.booking_id})">Duyệt</button>
@@ -508,7 +508,7 @@ async function loadRefundList(s) {
       ? `<div style="font-size:11px;line-height:1.7;text-align:left;">
            <b>NH:</b> ${esc(r.refund_bank_name||'—')}<br>
            <b>STK:</b> ${esc(r.refund_bank_account||'—')}
-           ${r.refund_qr_image ? `<br><a href="../images/refund_qr/${esc(r.refund_qr_image)}" target="_blank" style="color:#2563eb;font-size:11px;">Xem QR</a>` : ''}
+           ${r.refund_qr_image ? `<br><a href="../images/refund_qr/${esc(r.refund_qr_image)}" target="_blank" style="color:#9A723A;font-size:11px;">Xem QR</a>` : ''}
          </div>`
       : `<span style="color:#64748b;font-size:11px;">Chưa điền</span>`;
     const statusMap = {
@@ -537,7 +537,7 @@ async function loadRefundList(s) {
         <span style="background:#B88B4A;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;">${esc(r.order_id)}</span><br>
         <b style="color:#1a1d2e;font-size:13px;">${esc(r.user_name)}</b><br>
         <small style="color:#4b5068">${esc(r.phonenum)}</small><br>
-        <small style="color:#2563eb">${esc(r.email||'')}</small>
+        <small style="color:#9A723A">${esc(r.email||'')}</small>
       </td>
       <td style="color:#1a1d2e">${esc(r.room_name)}</td>
       <td style="color:#1a1d2e;font-weight:600">${esc(r.room_no||'—')}</td>
@@ -604,16 +604,16 @@ async function loadInvoice(s) {
   }
     tb.innerHTML = d.data.map((r, i) => {
     const statusMap = { booked: '<span style="background:#166534;color:#bbf7d0;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:700;">Đang ở</span>', checked_out: '<span style="background:#92400e;color:#fef3c7;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:700;">Đã trả phòng</span>' };
-    const dueColor = parseInt(r.grand_due) > 0 ? '#f87171' : '#4ade80';
+    const dueColor = parseInt(r.grand_due) > 0 ? '#dc2626' : '#15803d';
     const dueText  = parseInt(r.grand_due) > 0 ? vnd(r.grand_due) : 'Đã đủ';
     const roomTotal = r.room_total_calc !== undefined ? r.room_total_calc : r.room_total;
     const actionBtns = r.booking_status === 'checked_out'
       ? `<div style="display:flex;flex-direction:column;gap:4px;">
            <button onclick="openChargeLt(${r.booking_id})" style="padding:4px 8px;background:#d97706;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:11px;font-weight:700;white-space:nowrap;">+ Bồi thường</button>
            <button onclick="openChargeConfirm(${r.booking_id})" style="padding:4px 8px;background:#0f766e;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:11px;font-weight:700;white-space:nowrap;">Xác nhận BT</button>
-           <button onclick="printInvoiceLt(${r.booking_id})" style="padding:4px 8px;background:#1d4ed8;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:11px;font-weight:700;white-space:nowrap;">In HĐ</button>
+           <button onclick="printInvoiceLt(${r.booking_id})" style="padding:4px 8px;background:#B88B4A;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:11px;font-weight:700;white-space:nowrap;">In HĐ</button>
          </div>`
-      : `<button onclick="printInvoiceLt(${r.booking_id})" style="padding:4px 8px;background:#1d4ed8;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:11px;font-weight:700;white-space:nowrap;">In HĐ</button>`;
+      : `<button onclick="printInvoiceLt(${r.booking_id})" style="padding:4px 8px;background:#B88B4A;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:11px;font-weight:700;white-space:nowrap;">In HĐ</button>`;
     const ci = (r.check_in||'').substring(0,10).split('-').reverse().join('-');
     const co = (r.check_out||'').substring(0,10).split('-').reverse().join('-');
     const detailData = encodeURIComponent(JSON.stringify({
@@ -627,10 +627,10 @@ async function loadInvoice(s) {
       <td>
         <span style="font-size:11px;background:#B88B4A22;color:#B88B4A;padding:1px 7px;border-radius:4px;font-weight:700;">${esc(r.order_id)}</span><br>
         <b style="font-size:13px;">${esc(r.user_name)}</b>
-        <button onclick="showInvDetail(this)" data-d="${detailData}" style="margin-left:6px;padding:1px 7px;background:#334155;color:#94a3b8;border:none;border-radius:4px;font-size:11px;cursor:pointer;">Chi tiết</button>
+        <button onclick="showInvDetail(this)" data-d="${detailData}" style="margin-left:6px;padding:1px 7px;background:#f5efe4;color:#8a642c;border:1px solid #e4d4b7;border-radius:4px;font-size:11px;cursor:pointer;font-weight:600;">Chi tiết</button>
       </td>
       <td><b>${vnd(r.grand_total)}</b></td>
-      <td style="color:#4ade80;">${vnd(r.grand_paid)}</td>
+      <td style="color:#15803d;font-weight:600;">${vnd(r.grand_paid)}</td>
       <td style="color:${dueColor};font-weight:700;">${dueText}</td>
       <td>${statusMap[r.booking_status]||r.booking_status}</td>
       <td>${actionBtns}</td>
@@ -678,7 +678,7 @@ async function openChargeConfirm(bid) {
   }
   const statusLabel = {
     paid:            '<span style="background:#dcfce7;color:#15803d;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;">Đã thu</span>',
-    pending_confirm: '<span style="background:#dbeafe;color:#1d4ed8;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;">Chờ xác nhận</span>',
+    pending_confirm: '<span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;">Chờ xác nhận</span>',
     unpaid:          '<span style="background:#fee2e2;color:#b91c1c;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;">Chưa thu</span>',
     waived:          '<span style="background:#f0fdf4;color:#16a34a;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;">Miễn thu</span>'
   };

@@ -9,7 +9,7 @@ adminLogin();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quản lý Nhân Viên - Admin</title>
+    <title>DawnChill Admin - Quản lý Nhân viên</title>
     <?php require('inc/links.php'); ?>
 </head>
 
@@ -145,7 +145,7 @@ adminLogin();
 
     .role-le_tan {
         background: #dbeafe;
-        color: #1d4ed8;
+        color: #9A723A;
     }
 
     .role-nhan_vien {

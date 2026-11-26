@@ -95,7 +95,7 @@ while ($row = mysqli_fetch_assoc($res)) {
             $pay_btn = '';
             break;
         case 'pending_confirm':
-            $status_html = "<span style='background:#0d6efd;color:#fff;padding:3px 10px;border-radius:4px;font-size:12px;font-weight:600;'>Chờ xác nhận</span>";
+            $status_html = "<span style='background:#B88B4A;color:#fff;padding:3px 10px;border-radius:4px;font-size:12px;font-weight:600;'>Chờ xác nhận</span>";
             $pay_btn = '';
             break;
         case 'waived':

@@ -993,7 +993,7 @@ CREATE TABLE `staff` (
 INSERT INTO `staff` (`id`, `username`, `password`, `full_name`, `role`, `status`, `created_at`) VALUES
 (1, 'quanly', '123456', 'Quản Lý', 'manager', 1, '2026-05-24 11:14:04'),
 (2, 'letan01', '123456', 'Tấn Tạ Yến', 'le_tan', 1, '2026-05-24 11:14:04'),
-(3, 'nhanvien03', '123456', 'Bành Tạ Ký\r\n', 'nhan_vien', 1, '2026-05-24 11:14:04'),
+(3, 'nhanvien03', '123456', 'Bành Tạ Ký', 'nhan_vien', 1, '2026-05-24 11:14:04'),
 (4, 'beptruong', '123456', 'Bếp Trưởng', 'bep_truong', 1, '2026-05-24 11:14:04'),
 (6, 'letan02', '123456', 'Bùi Thị Ngọc', 'le_tan', 1, '2026-05-27 19:44:35'),
 (7, 'letan03', '123456', 'Đinh Văn Long', 'le_tan', 1, '2026-05-27 19:44:35'),

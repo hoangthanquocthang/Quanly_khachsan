@@ -9,7 +9,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang quản lý - Trình chiếu</title>
+    <title>DawnChill Admin - Trình chiếu</title>
     <?php require('inc/links.php'); ?>
 
     <style>
@@ -93,11 +93,11 @@
     }
 
     .custom-bg {
-        background-color: #007bff;
+        background-color: #B88B4A;
     }
 
     .custom-bg:hover {
-        background-color: #0056b3;
+        background-color: #9A723A;
     }
 
     .text-white {

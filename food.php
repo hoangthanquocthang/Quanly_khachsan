@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?php require('inc/links.php'); ?>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <title><?php echo $settings_r['site_title'] ?> Quản lý Ẩm thực</title>
+    <title><?php echo $settings_r['site_title'] ?> - Ẩm thực</title>
     <style>
     :root {
         --ink:        #1a1208;

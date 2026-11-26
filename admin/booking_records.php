@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang quản lý - Thống kê đặt phòng</title>
+    <title>DawnChill Admin - Thống kê đặt phòng</title>
     <?php require('inc/links.php'); ?>
 
     <style>
@@ -74,8 +74,8 @@
     }
 
     .tab-btn.active {
-        color: #007bff;
-        border-bottom-color: #007bff;
+        color: #B88B4A;
+        border-bottom-color: #B88B4A;
     }
 
     .tab-btn .badge-count {
@@ -104,7 +104,7 @@
     }
 
     .form-control:focus {
-        border-color: #007bff;
+        border-color: #B88B4A;
     }
 
     .table-responsive {
@@ -153,7 +153,7 @@
 
     .badge-status.checked_in {
         background: #dbeafe;
-        color: #1d4ed8;
+        color: #9A723A;
     }
 
     .badge-status.checked_out {
@@ -194,12 +194,12 @@
         padding: 6px 12px;
         border: 1px solid #ccc;
         text-decoration: none;
-        color: #007bff;
+        color: #B88B4A;
         border-radius: 4px;
     }
 
     .pagination li a:hover {
-        background-color: #007bff;
+        background-color: #B88B4A;
         color: #fff;
     }
     </style>

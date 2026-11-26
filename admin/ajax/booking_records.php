@@ -68,7 +68,7 @@ $room_type = $matches[1] ?? $data['room_name'];
           <td>
             <b>$data[user_name]</b><br>
             <small>$data[phonenum]</small><br>
-            <small style='color:#007bff;'>$data[order_id]</small>
+            <small style='color:#B88B4A;'>$data[order_id]</small>
           </td>
           <td>$room_type</td>
           <td>$data[room_no]</td>

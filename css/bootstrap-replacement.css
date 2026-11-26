@@ -330,7 +330,7 @@ body {
 
 .btn:focus {
   outline: 0;
-  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  box-shadow: 0 0 0 0.2rem rgba(184, 139, 74, 0.28);
 }
 
 .btn:disabled {
@@ -346,12 +346,12 @@ body {
 
 .btn-primary:hover {
   color: #fff;
-  background-color: #0056b3;
-  border-color: #004085;
+  background-color: #9A723A;
+  border-color: #7A5C2E;
 }
 
 .btn-primary:focus {
-  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.5);
+  box-shadow: 0 0 0 0.2rem rgba(184, 139, 74, 0.45);
 }
 
 .btn-secondary {
@@ -475,7 +475,7 @@ body {
 }
 
 .btn-link:hover {
-  color: #0056b3;
+  color: #9A723A;
   text-decoration: underline;
   background-color: transparent;
   border-color: transparent;
@@ -530,9 +530,9 @@ body {
 .form-control:focus {
   color: #495057;
   background-color: #fff;
-  border-color: #80bdff;
+  border-color: #B88B4A;
   outline: 0;
-  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  box-shadow: 0 0 0 0.2rem rgba(184, 139, 74, 0.25);
 }
 
 .form-control::placeholder {

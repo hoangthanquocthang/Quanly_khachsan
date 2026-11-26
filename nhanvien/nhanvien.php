@@ -111,7 +111,7 @@ async function loadTasks() {
           </div>
         </div>`;
       } else {
-        return `<div class="task-card" style="border-left:4px solid #3b82f6;">
+        return `<div class="task-card" style="border-left:4px solid #B88B4A;">
           <div class="tc-room">Phòng <b>${esc(r.room_no)}</b> <small style="color:#64748b;font-size:13px">${esc(r.room_name||'')}</small></div>
           <div class="tc-time">Yêu cầu lúc: ${r.created_at}</div>
           <div class="tc-actions">

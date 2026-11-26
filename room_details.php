@@ -512,7 +512,7 @@
                                 <div style="font-size:12px; color:#78350f; line-height:1.8; display:flex; flex-direction:column; gap:2px;">
                                     <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#16a34a;margin-right:6px;"></span><strong>Dưới 10 tuổi:</strong> miễn phí, không phụ thu.</span>
                                     <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#d97706;margin-right:6px;"></span><strong>Từ 10–16 tuổi:</strong> phụ thu 7% / đêm &nbsp;·&nbsp; <strong><?= $surcharge_price ?> VND</strong> &nbsp;→&nbsp; Giá sau phụ thu: <strong style="color:#b45309;"><?= $total_with_surcharge ?> VND / đêm</strong></span>
-                                    <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#2563eb;margin-right:6px;"></span><strong>Trên 16 tuổi:</strong> tính như người lớn.</span>
+                                    <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#8a642c;margin-right:6px;"></span><strong>Trên 16 tuổi:</strong> tính như người lớn.</span>
                                 </div>
                             </div>
                         </div>

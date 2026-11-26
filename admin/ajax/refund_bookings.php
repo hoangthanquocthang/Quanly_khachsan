@@ -111,7 +111,7 @@
         $qr_cell .= "<b>NH:</b> $bank_name<br><b>STK:</b> $bank_acc";
         if($qr_img){
           $qr_url = htmlspecialchars(SITE_URL . "images/refund_qr/$qr_img");
-          $qr_cell .= "<br><a href='$qr_url' target='_blank' style='color:#007bff;font-size:11px;'>Xem QR</a>";
+          $qr_cell .= "<br><a href='$qr_url' target='_blank' style='color:#B88B4A;font-size:11px;'>Xem QR</a>";
         }
         $qr_cell .= "</div>";
       } else {
@@ -125,7 +125,7 @@
             <span class='badge-custom'>Order ID: $data[order_id]</span><br>
             <b>Tên:</b> $data[user_name]<br>
             <b>SĐT:</b> $data[phonenum]<br>
-            <b>Email:</b> <span style='color:#0d6efd;'>$email_val</span>
+            <b>Email:</b> <span style='color:#B88B4A;'>$email_val</span>
           </td>
           <td>$data[room_name]</td>
           <td>$data[room_no]</td>
@@ -150,7 +150,7 @@
       .badge-custom {
         display: inline-block;
         padding: 5px 10px;
-        background-color: #0d6efd;
+        background-color: #B88B4A;
         color: #fff;
         border-radius: 5px;
         font-size: 12px;

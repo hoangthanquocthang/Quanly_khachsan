@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang quản lý - Yêu cầu thay đổi đặt phòng</title>
+    <title>DawnChill Admin - Yêu cầu thay đổi đặt phòng</title>
     <?php require('inc/links.php'); ?>
 
     <style>
@@ -73,8 +73,8 @@
     }
 
     .tab-btn.active {
-        color: #007bff;
-        border-bottom-color: #007bff;
+        color: #B88B4A;
+        border-bottom-color: #B88B4A;
     }
 
     .tab-btn .badge-count {
@@ -103,7 +103,7 @@
     }
 
     .form-control:focus {
-        border-color: #007bff;
+        border-color: #B88B4A;
     }
 
     .table-responsive {
@@ -280,7 +280,7 @@
 
     .modal-group textarea:focus,
     .modal-group input:focus {
-        border-color: #007bff;
+        border-color: #B88B4A;
     }
 
     .modal-group textarea {
@@ -306,7 +306,7 @@
 
     .btn-primary {
         padding: 8px 16px;
-        background: #007bff;
+        background: #B88B4A;
         color: #fff;
         border: none;
         border-radius: 6px;
@@ -315,7 +315,7 @@
     }
 
     .btn-primary:hover {
-        background: #0056b3;
+        background: #9A723A;
     }
     </style>
 </head>

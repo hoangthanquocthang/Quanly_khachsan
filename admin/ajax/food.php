@@ -156,7 +156,7 @@ if(isset($_POST['get_food_orders'])) {
         }
         $total = number_format($row['total_amount'],0,',','.');
         $date = date('d-m-Y H:i', strtotime($row['datentime']));
-        $status_colors = ['pending'=>'#ffc107','confirmed'=>'#0d6efd','preparing'=>'#fd7e14','delivered'=>'#198754','cancelled'=>'#dc3545'];
+        $status_colors = ['pending'=>'#ffc107','confirmed'=>'#8a642c','preparing'=>'#fd7e14','delivered'=>'#198754','cancelled'=>'#dc3545'];
         $status_labels = ['pending'=>'Chờ xử lý','confirmed'=>'Đã xác nhận','preparing'=>'Đang chuẩn bị','delivered'=>'Đã giao','cancelled'=>'Đã huỷ'];
         $sc = $status_colors[$row['status']] ?? '#888';
         $sl = $status_labels[$row['status']] ?? $row['status'];

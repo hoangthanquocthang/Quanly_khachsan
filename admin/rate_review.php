@@ -61,7 +61,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang quản lý - Đánh giá</title>
+    <title>DawnChill Admin - Đánh giá</title>
     <?php require('inc/links.php'); ?>
 
     <style>
@@ -126,7 +126,7 @@
     }
 
     .btn-primary {
-        background-color: #007bff;
+        background-color: #B88B4A;
         color: #fff;
         border-radius: 20px;
         padding: 4px 10px;

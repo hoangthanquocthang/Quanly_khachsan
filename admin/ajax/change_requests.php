@@ -73,7 +73,7 @@
           <td>
             <b>$r[user_name]</b><br>
             <small>$r[phonenum]</small><br>
-            <small style='color:#007bff;'>$r[order_id]</small>
+            <small style='color:#B88B4A;'>$r[order_id]</small>
           </td>
           <td>$r[room_name]</td>
           <td>$r[room_no]</td>
