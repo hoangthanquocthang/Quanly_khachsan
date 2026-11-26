@@ -111,36 +111,46 @@ Quanly_khachsan/
 
 ## Hình minh hoạ
 
-<details>
-<summary><b>Trang chủ & Đặt phòng</b></summary>
+<details open>
+<summary><b>1. Giao diện Khách hàng (Trang chủ, Phòng, Ẩm thực & Chatbot AI)</b></summary>
 <br>
 
-![home](images/screenshots/home.png)
-![rooms](images/screenshots/rooms.png)
-![rooms-details](images/screenshots/rooms-details.png)
-![contact](images/screenshots/contact.png)
+**Trang chủ & Thanh đặt phòng nhanh**
+![Trang chủ DawnChill](images/screenshots/home.png)
+
+**Danh sách phòng theo tầng**
+![Danh sách phòng theo tầng](images/screenshots/home-floors.png)
+
+**Danh sách phòng & Chi tiết phòng**
+![Danh sách phòng](images/screenshots/rooms.png)
+![Chi tiết phòng](images/screenshots/room-details.png)
+
+**Thực đơn nhà hàng & Trợ lý AI DawnChill**
+![Thực đơn ẩm thực](images/screenshots/food.png)
+![Trợ lý AI 3 tầng DawnChill](images/screenshots/chatbot.png)
+
+**Giới thiệu & Lời cảm ơn**
+![Về chúng tôi](images/screenshots/about.png)
 
 </details>
 
 <details>
-<summary><b>Đăng ký, Đăng nhập & Hồ sơ</b></summary>
+<summary><b>2. Cổng Quản trị viên (Admin)</b></summary>
 <br>
 
-![register](images/screenshots/register.png)
-![login](images/screenshots/login.png)
-![profile](images/screenshots/profile.png)
-![booking](images/screenshots/booking.png)
+![Đăng nhập Admin](images/screenshots/admin-login.png)
+![Bảng theo dõi Admin](images/screenshots/admin-dashboard.png)
+![Quản lý danh sách phòng](images/screenshots/admin-rooms.png)
+![Thống kê đặt phòng](images/screenshots/admin-bookings.png)
 
 </details>
 
 <details>
-<summary><b>Admin Dashboard</b></summary>
+<summary><b>3. Cổng Nhân viên (Quản lý & Lễ tân)</b></summary>
 <br>
 
-![admin](images/screenshots/admin.png)
-![admin-dashboard](images/screenshots/admin-dashboard.png)
-![admin-rooms](images/screenshots/admin-rooms.png)
-![new-bookings](images/screenshots/new-bookings.png)
-![page-setting](images/screenshots/page-setting.png)
+![Đăng nhập cổng nhân viên](images/screenshots/staff-login.png)
+![Dashboard Quản lý](images/screenshots/staff-manager.png)
+![Quản lý hóa đơn & nghiệp vụ Lễ tân](images/screenshots/staff-reception.png)
 
 </details>
